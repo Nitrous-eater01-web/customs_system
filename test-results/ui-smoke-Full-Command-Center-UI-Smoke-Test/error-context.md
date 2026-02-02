@@ -1,0 +1,271 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - complementary [ref=e4]:
+        - navigation [ref=e5]:
+          - list [ref=e6]:
+            - listitem [ref=e7]: Home
+            - listitem [ref=e8]: Shipments
+            - listitem [ref=e9]: Executive Briefing
+            - listitem [ref=e10]: Automation
+      - generic [ref=e11]:
+        - heading "Command Center Shell (Temporary)" [level=2] [ref=e13]
+        - paragraph [ref=e15]: This is a temporary test shell. Replace ui/app.js with the real bundle to restore full functionality.
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - heading "Command Center Dashboard" [level=1] [ref=e19]
+          - paragraph [ref=e20]: Unified view of ops, AI, automation, and risk.
+        - generic [ref=e21]: Executive View Futuristic Layout
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - generic [ref=e24]: Shipments
+          - generic [ref=e25]: Shipments Table
+          - paragraph [ref=e26]: Live shipment grid with milestones, exceptions, and AI insights.
+          - generic [ref=e27]: LIVE Click to open
+        - generic [ref=e28]:
+          - generic [ref=e29]: Intelligence
+          - generic [ref=e30]: Executive Briefing
+          - paragraph [ref=e31]: Daily AI-generated summary of risk, performance, and key actions.
+          - generic [ref=e32]: AI Click to open
+        - generic [ref=e33]:
+          - generic [ref=e34]: AI Control
+          - generic [ref=e35]: AI Rules & Brand Voice
+          - paragraph [ref=e36]: Govern how the system thinks, speaks, and prioritizes.
+          - generic [ref=e37]: Governance Click to open
+        - generic [ref=e38]:
+          - generic [ref=e39]: Automation
+          - generic [ref=e40]: Automation Rules
+          - paragraph [ref=e41]: Define triggers, workflows, and self-healing behaviors across ops.
+          - generic [ref=e42]: Rules Click to open
+        - generic [ref=e43]:
+          - generic [ref=e44]: Documents
+          - generic [ref=e45]: Document Intelligence
+          - paragraph [ref=e46]: Centralize commercial docs, customs, and AI extraction.
+          - generic [ref=e47]: Docs Click to open
+        - generic [ref=e48]:
+          - generic [ref=e49]: Warehouse
+          - generic [ref=e50]: Warehouse Ops
+          - paragraph [ref=e51]: Inventory, dock activity, and SLA adherence in one view.
+          - generic [ref=e52]: Ops Click to open
+        - generic [ref=e53]:
+          - generic [ref=e54]: Performance
+          - generic [ref=e55]: Ops KPIs
+          - paragraph [ref=e56]: High-level operational performance metrics and trends.
+          - generic [ref=e57]: KPIs Click to open
+        - generic [ref=e58]:
+          - generic [ref=e59]: Risk
+          - generic [ref=e60]: Alerts & Exceptions
+          - paragraph [ref=e61]: Critical events and exceptions requiring immediate attention.
+          - generic [ref=e62]: Alerts Click to open
+    - generic [ref=e65]: departing-panel
+    - generic [ref=e68]: arriving-panel
+    - generic [ref=e71]: intransit-panel
+    - generic [ref=e74]: favorites-panel
+    - generic [ref=e77]: recent-items-panel
+    - generic [ref=e80]: recent-modules-panel
+    - generic [ref=e83]: schedules-panel
+    - generic [ref=e86]: forwarding-panel
+    - generic [ref=e89]: liner-agency-panel
+    - generic [ref=e92]: sales-marketing-panel
+    - generic [ref=e95]: tariffs-rates-panel
+    - generic [ref=e98]: workflow-process-panel
+    - generic [ref=e101]: docmanager-panel
+    - generic [ref=e104]: receivables-panel
+    - generic [ref=e107]: payables-panel
+    - generic [ref=e110]: cashbook-panel
+    - generic [ref=e113]: jobcosting-panel
+    - generic [ref=e116]: general-ledger-panel
+    - generic [ref=e119]: budgets-panel
+    - generic [ref=e122]: bi-analytics-panel
+    - generic [ref=e125]: master-data-panel
+    - generic [ref=e128]: reference-files-panel
+    - generic [ref=e131]: performance-mgmt-panel
+    - generic [ref=e134]: locations-panel
+    - generic [ref=e137]: account-panel
+    - generic [ref=e140]: hr-panel
+    - generic [ref=e143]: workflow-manager-panel
+    - generic [ref=e146]: archive-manager-panel
+    - generic [ref=e149]: user-admin-panel
+    - generic [ref=e152]: system-panel
+    - generic [ref=e153]:
+      - generic [ref=e155]:
+        - heading "Shipments" [level=1] [ref=e156]
+        - paragraph [ref=e157]: Live shipment intelligence across global lanes.
+      - generic [ref=e158]:
+        - generic [ref=e159]:
+          - generic [ref=e160]:
+            - generic [ref=e161]:
+              - generic [ref=e162]: Global Map (Mock)
+              - generic [ref=e163]: Live positions, lanes, and milestones will render here.
+            - generic [ref=e165]:
+              - generic [ref=e166]: CNSHA → AUSYD
+              - generic [ref=e167]: AUSYD → USORD
+              - generic [ref=e168]: GBFXT → AUSYD
+              - generic [ref=e169]: CNSNZ → USNYC
+              - generic [ref=e170]: GBMNC → USLAX
+          - generic [ref=e171]:
+            - generic [ref=e172]:
+              - generic [ref=e173]: Tracked Shipments (Mock)
+              - generic [ref=e174]: Sample data for layout only.
+            - table [ref=e175]:
+              - rowgroup [ref=e176]:
+                - row "Ref From To Status Departed" [ref=e177]:
+                  - columnheader "Ref" [ref=e178]
+                  - columnheader "From" [ref=e179]
+                  - columnheader "To" [ref=e180]
+                  - columnheader "Status" [ref=e181]
+                  - columnheader "Departed" [ref=e182]
+              - rowgroup [ref=e183]:
+                - row "S00001545 CNSHA AUSYD Departure 1 day ago" [ref=e184]:
+                  - cell "S00001545" [ref=e185]
+                  - cell "CNSHA" [ref=e186]
+                  - cell "AUSYD" [ref=e187]
+                  - cell "Departure" [ref=e188]
+                  - cell "1 day ago" [ref=e189]
+                - row "S00001641 AUSYD USORD Departure from First Load Port 4 days ago" [ref=e190]:
+                  - cell "S00001641" [ref=e191]
+                  - cell "AUSYD" [ref=e192]
+                  - cell "USORD" [ref=e193]
+                  - cell "Departure from First Load Port" [ref=e194]
+                  - cell "4 days ago" [ref=e195]
+                - row "S00001646 GBFXT AUSYD Departure 2 days ago" [ref=e196]:
+                  - cell "S00001646" [ref=e197]
+                  - cell "GBFXT" [ref=e198]
+                  - cell "AUSYD" [ref=e199]
+                  - cell "Departure" [ref=e200]
+                  - cell "2 days ago" [ref=e201]
+                - row "S00001607 CNSNZ USNYC Local Agency 2 days ago" [ref=e202]:
+                  - cell "S00001607" [ref=e203]
+                  - cell "CNSNZ" [ref=e204]
+                  - cell "USNYC" [ref=e205]
+                  - cell "Local Agency" [ref=e206]
+                  - cell "2 days ago" [ref=e207]
+                - row "S00001463 GBMNC USLAX Local Agency 3 days ago" [ref=e208]:
+                  - cell "S00001463" [ref=e209]
+                  - cell "GBMNC" [ref=e210]
+                  - cell "USLAX" [ref=e211]
+                  - cell "Local Agency" [ref=e212]
+                  - cell "3 days ago" [ref=e213]
+        - complementary [ref=e214]:
+          - generic [ref=e215]:
+            - strong [ref=e216]: Filters
+            - list [ref=e217]:
+              - listitem [ref=e218]:
+                - text: "Departing This Week:"
+                - generic [ref=e219]: "3"
+              - listitem [ref=e220]:
+                - text: "Arriving This Week:"
+                - generic [ref=e221]: "4"
+              - listitem [ref=e222]:
+                - text: "In Transit:"
+                - generic [ref=e223]: "6"
+          - generic [ref=e224]:
+            - generic [ref=e225]:
+              - generic [ref=e226]: Average Weight (kg)
+              - generic [ref=e227]: 12,480
+            - generic [ref=e229]:
+              - generic [ref=e230]: FCL TEU
+              - generic [ref=e231]: "42"
+            - generic [ref=e233]:
+              - generic [ref=e234]: LCL Volume (m³)
+              - generic [ref=e235]: "318"
+          - generic [ref=e237]:
+            - strong [ref=e238]: Detail Drawer (Mock)
+            - paragraph [ref=e239]: "When you click a shipment in the list, details will appear here: milestones, documents, exceptions, and financials."
+    - generic [ref=e242]:
+      - heading "Executive Briefing" [level=1] [ref=e243]
+      - paragraph [ref=e244]: AI-generated daily narrative of your operation.
+    - generic [ref=e247]:
+      - heading "AI Rules & Brand Voice" [level=1] [ref=e248]
+      - paragraph [ref=e249]: Control how the system reasons and communicates.
+    - generic [ref=e252]:
+      - heading "Automation Rules" [level=1] [ref=e253]
+      - paragraph [ref=e254]: Define triggers, flows, and self-healing logic.
+    - generic [ref=e257]:
+      - heading "Exceptions & Risk" [level=1] [ref=e258]
+      - paragraph [ref=e259]: Monitor and triage operational risk in real time.
+    - generic [ref=e262]:
+      - heading "Financials" [level=1] [ref=e263]
+      - paragraph [ref=e264]: Margin, cost, and revenue intelligence.
+    - generic [ref=e267]:
+      - heading "Warehouse Ops" [level=1] [ref=e268]
+      - paragraph [ref=e269]: Dock, inventory, and SLA performance.
+    - generic [ref=e272]:
+      - heading "Ops KPIs" [level=1] [ref=e273]
+      - paragraph [ref=e274]: High-level operational performance metrics.
+    - generic [ref=e277]:
+      - heading "Alerts" [level=1] [ref=e278]
+      - paragraph [ref=e279]: Critical events requiring attention.
+    - generic [ref=e280]:
+      - generic [ref=e282]:
+        - heading "System Navigation" [level=2] [ref=e283]
+        - paragraph [ref=e284]: "Access core modules by function: Jump, Operate, Manage, Maintain."
+      - generic [ref=e285]:
+        - button "Jump" [ref=e286]
+        - button "Operate" [ref=e287]
+        - button "Manage" [ref=e288]
+        - button "Maintain" [ref=e289]
+      - generic [ref=e291]:
+        - generic [ref=e292]: Favorites
+        - generic [ref=e293]: Recent Items
+        - generic [ref=e294]: Recent Modules
+      - generic [ref=e296]:
+        - generic [ref=e297]: "S: Schedules"
+        - generic [ref=e298]: "F: Forwarding"
+        - generic [ref=e299]: "C: Customs"
+        - generic [ref=e300]: "T: Transport"
+        - generic [ref=e301]: "W: Warehouse"
+        - generic [ref=e302]: "L: Liner & Agency"
+      - generic [ref=e304]:
+        - generic [ref=e305]: "M: Sales & Marketing"
+        - generic [ref=e306]: "T: Tariffs & Rates"
+        - generic [ref=e307]: "W: Workflow & Process"
+        - generic [ref=e308]: "D: DocManager"
+        - generic [ref=e309]: "R: Receivables"
+        - generic [ref=e310]: "P: Payables"
+        - generic [ref=e311]: "C: Cash Book"
+        - generic [ref=e312]: "J: Job Costing"
+        - generic [ref=e313]: "G: General Ledger"
+        - generic [ref=e314]: "B: Budgets"
+        - generic [ref=e315]: "A: Business Intelligence & Analytics"
+      - generic [ref=e317]:
+        - generic [ref=e318]: "D: Master Data"
+        - generic [ref=e319]: "R: Reference Files"
+        - generic [ref=e320]: "M: Sales & Marketing"
+        - generic [ref=e321]: "T: Tariffs & Rates"
+        - generic [ref=e322]: "P: Performance Management"
+        - generic [ref=e323]: "L: Locations"
+        - generic [ref=e324]: "A: Account"
+        - generic [ref=e325]: "C: Customs"
+        - generic [ref=e326]: "W: Warehouse"
+        - generic [ref=e327]: "H: Human Resources"
+        - generic [ref=e328]: "K: Workflow Manager"
+        - generic [ref=e329]: "Z: Archive Manager"
+        - generic [ref=e330]: "U: User Admin"
+        - generic [ref=e331]: "S: System"
+  - generic [ref=e332]:
+    - heading "Agent Status Console" [level=2] [ref=e333]
+    - generic [ref=e334]:
+      - button "Start Stream" [ref=e335]
+      - button "Stop Stream" [ref=e336]
+      - button "Clear Log" [ref=e337]
+    - heading "Raw Stream Log" [level=3] [ref=e338]
+  - generic [ref=e339]:
+    - heading "Automation Conditions (optional) Dry run only (simulate without executing)" [level=2] [ref=e340]:
+      - text: Automation
+      - generic [ref=e341]:
+        - text: Conditions (optional)
+        - textbox "Conditions (optional)" [ref=e342]:
+          - /placeholder: e.g., carrier == 'X' AND lane == 'PHX-LAX'
+        - generic [ref=e343]:
+          - checkbox "Dry run only (simulate without executing)" [ref=e344]
+          - text: Dry run only (simulate without executing)
+    - heading "Rule Preview" [level=3] [ref=e345]
+    - heading "Rule History" [level=3] [ref=e346]
+    - list
+  - generic [ref=e348]: ×
+```

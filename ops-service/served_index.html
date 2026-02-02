@@ -1,0 +1,766 @@
+<!-- FINGERPRINT: Vince 2026-01-27 -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Command Center Dashboard</title>
+	<link rel="stylesheet" href="style.css?v=1">
+</head>
+<main class="cc-main">
+
+	<!DOCTYPE html>
+	<section id="home-panel" class="cc-panel panel">
+		<div class="cc-panel-header">
+			<div>
+				<h1 class="cc-panel-title">Command Center Dashboard</h1>
+				<p class="cc-panel-subtitle">Unified view of ops, AI, automation, and risk.</p>
+			</div>
+			<div class="cc-panel-header-meta">
+				<span class="cc-chip cc-chip--primary">Executive View</span>
+				<span class="cc-chip cc-chip--ghost">Futuristic Layout</span>
+			</div>
+		</div>
+
+		<div class="cc-grid">
+			<div class="cc-card cc-card--accent" data-panel="shipments-panel">
+				<div class="cc-card-label">Shipments</div>
+				<div class="cc-card-title">Shipments Table</div>
+				<p class="cc-card-body">
+					Live shipment grid with milestones, exceptions, and AI insights.
+				</p>
+				<div class="cc-card-footer">
+					<span class="cc-pill cc-pill--green">LIVE</span>
+					<span class="cc-pill">Click to open</span>
+				</div>
+			</div>
+
+			<div class="cc-card" data-panel="briefing-panel">
+				<div class="cc-card-label">Intelligence</div>
+				<div class="cc-card-title">Executive Briefing</div>
+				<p class="cc-card-body">
+					Daily AI-generated summary of risk, performance, and key actions.
+				</p>
+				<div class="cc-card-footer">
+					<span class="cc-pill cc-pill--blue">AI</span>
+					<span class="cc-pill">Click to open</span>
+				</div>
+			</div>
+
+			<div class="cc-card" data-panel="ai-rules-panel">
+				<div class="cc-card-label">AI Control</div>
+				<div class="cc-card-title">AI Rules & Brand Voice</div>
+				<p class="cc-card-body">
+					Govern how the system thinks, speaks, and prioritizes.
+				</p>
+				<div class="cc-card-footer">
+					<span class="cc-pill cc-pill--purple">Governance</span>
+					<span class="cc-pill">Click to open</span>
+				</div>
+			</div>
+
+			<div class="cc-card" data-panel="automation-panel">
+				<div class="cc-card-label">Automation</div>
+				<div class="cc-card-title">Automation Rules</div>
+				<p class="cc-card-body">
+					Define triggers, workflows, and self-healing behaviors across ops.
+				</p>
+				<div class="cc-card-footer">
+					<span class="cc-pill cc-pill--orange">Rules</span>
+					<span class="cc-pill">Click to open</span>
+				</div>
+			</div>
+
+			<div class="cc-card" data-panel="documents-panel">
+				<div class="cc-card-label">Documents</div>
+				<div class="cc-card-title">Document Intelligence</div>
+				<p class="cc-card-body">
+					Centralize commercial docs, customs, and AI extraction.
+				</p>
+				<div class="cc-card-footer">
+					<span class="cc-pill cc-pill--teal">Docs</span>
+					<span class="cc-pill">Click to open</span>
+				</div>
+			</div>
+
+			<div class="cc-card" data-panel="warehouse-panel">
+				<div class="cc-card-label">Warehouse</div>
+				<div class="cc-card-title">Warehouse Ops</div>
+				<p class="cc-card-body">
+					Inventory, dock activity, and SLA adherence in one view.
+				</p>
+				<div class="cc-card-footer">
+					<span class="cc-pill cc-pill--yellow">Ops</span>
+					<span class="cc-pill">Click to open</span>
+				</div>
+			</div>
+
+			<div class="cc-card" data-panel="ops-kpis-panel">
+				<div class="cc-card-label">Performance</div>
+				<div class="cc-card-title">Ops KPIs</div>
+				<p class="cc-card-body">
+					High-level operational performance metrics and trends.
+				</p>
+				<div class="cc-card-footer">
+					<span class="cc-pill cc-pill--blue">KPIs</span>
+					<span class="cc-pill">Click to open</span>
+				</div>
+			</div>
+
+			<div class="cc-card" data-panel="alerts-panel">
+				<div class="cc-card-label">Risk</div>
+				<div class="cc-card-title">Alerts & Exceptions</div>
+				<p class="cc-card-body">
+					Critical events and exceptions requiring immediate attention.
+				</p>
+				<div class="cc-card-footer">
+					<span class="cc-pill cc-pill--orange">Alerts</span>
+					<span class="cc-pill">Click to open</span>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- AUTO-GENERATED PANEL STUBS TO MATCH cc-card data-panel ATTRIBUTES -->
+	<section id="departing-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">departing-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="arriving-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">arriving-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="intransit-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">intransit-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="favorites-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">favorites-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="recent-items-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">recent-items-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="recent-modules-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">recent-modules-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="schedules-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">schedules-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="forwarding-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">forwarding-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="liner-agency-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">liner-agency-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="sales-marketing-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">sales-marketing-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="tariffs-rates-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">tariffs-rates-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="workflow-process-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">workflow-process-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="docmanager-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">docmanager-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="receivables-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">receivables-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="payables-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">payables-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="cashbook-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">cashbook-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="jobcosting-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">jobcosting-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="general-ledger-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">general-ledger-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="budgets-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">budgets-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="bi-analytics-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">bi-analytics-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="master-data-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">master-data-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="reference-files-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">reference-files-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="performance-mgmt-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">performance-mgmt-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="locations-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">locations-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="account-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">account-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="hr-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">hr-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="workflow-manager-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">workflow-manager-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="archive-manager-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">archive-manager-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="user-admin-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">user-admin-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+	<section id="system-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div class="cc-panel-title">system-panel</div>
+		</div>
+		<div class="cc-panel-body">
+			<!-- Placeholder panel until implemented -->
+		</div>
+	</section>
+
+			<!-- Shipments panel -->
+			<section id="shipments-panel" class="cc-panel cc-panel--hidden">
+				<header class="cc-panel-header">
+					<div>
+						<h1 class="cc-panel-title">Shipments</h1>
+						<p class="cc-panel-subtitle">
+							Live shipment intelligence across global lanes.
+						</p>
+					</div>
+				</header>
+
+				<div class="cc-panel-body cc-shipments-layout">
+					<!-- Left: Map + list -->
+					<div class="cc-shipments-main">
+						<div class="cc-shipments-map">
+							<div class="cc-shipments-map-header">
+								<span class="cc-shipments-map-title">Global Map (Mock)</span>
+								<span class="cc-shipments-map-meta">Live positions, lanes, and milestones will render here.</span>
+							</div>
+							<div class="cc-shipments-map-body">
+								<!-- Map placeholder grid -->
+								<div class="cc-shipments-map-grid">
+									<div class="cc-shipments-map-lane">CNSHA → AUSYD</div>
+									<div class="cc-shipments-map-lane">AUSYD → USORD</div>
+									<div class="cc-shipments-map-lane">GBFXT → AUSYD</div>
+									<div class="cc-shipments-map-lane">CNSNZ → USNYC</div>
+									<div class="cc-shipments-map-lane">GBMNC → USLAX</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="cc-shipments-list">
+							<div class="cc-shipments-list-header">
+								<span class="cc-shipments-list-title">Tracked Shipments (Mock)</span>
+								<span class="cc-shipments-list-meta">Sample data for layout only.</span>
+							</div>
+							<table class="cc-shipments-table">
+								<thead>
+									<tr>
+										<th>Ref</th>
+										<th>From</th>
+										<th>To</th>
+										<th>Status</th>
+										<th>Departed</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>S00001545</td>
+										<td>CNSHA</td>
+										<td>AUSYD</td>
+										<td>Departure</td>
+										<td>1 day ago</td>
+									</tr>
+									<tr>
+										<td>S00001641</td>
+										<td>AUSYD</td>
+										<td>USORD</td>
+										<td>Departure from First Load Port</td>
+										<td>4 days ago</td>
+									</tr>
+									<tr>
+										<td>S00001646</td>
+										<td>GBFXT</td>
+										<td>AUSYD</td>
+										<td>Departure</td>
+										<td>2 days ago</td>
+									</tr>
+									<tr>
+										<td>S00001607</td>
+										<td>CNSNZ</td>
+										<td>USNYC</td>
+										<td>Local Agency</td>
+										<td>2 days ago</td>
+									</tr>
+									<tr>
+										<td>S00001463</td>
+										<td>GBMNC</td>
+										<td>USLAX</td>
+										<td>Local Agency</td>
+										<td>3 days ago</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+
+					<!-- Right: Filters + KPIs + detail drawer -->
+					<aside class="cc-shipments-side">
+						<div class="cc-shipments-filters cc-placeholder">
+							<strong>Filters</strong>
+							<ul class="cc-shipments-filters-list">
+								<li>Departing This Week: <span>3</span></li>
+								<li>Arriving This Week: <span>4</span></li>
+								<li>In Transit: <span>6</span></li>
+							</ul>
+						</div>
+
+						<div class="cc-shipments-kpis">
+							<div class="cc-shipments-kpi-card">
+								<div class="cc-shipments-kpi-label">Average Weight (kg)</div>
+								<div class="cc-shipments-kpi-value">12,480</div>
+								<div class="cc-shipments-kpi-bar cc-shipments-kpi-bar--wide"></div>
+							</div>
+							<div class="cc-shipments-kpi-card">
+								<div class="cc-shipments-kpi-label">FCL TEU</div>
+								<div class="cc-shipments-kpi-value">42</div>
+								<div class="cc-shipments-kpi-line"></div>
+							</div>
+							<div class="cc-shipments-kpi-card">
+								<div class="cc-shipments-kpi-label">LCL Volume (m³)</div>
+								<div class="cc-shipments-kpi-value">318</div>
+								<div class="cc-shipments-kpi-bar"></div>
+							</div>
+						</div>
+
+						<div class="cc-shipments-detail cc-placeholder">
+							<strong>Detail Drawer (Mock)</strong>
+							<p class="cc-shipments-detail-text">
+								When you click a shipment in the list, details will appear here:
+								milestones, documents, exceptions, and financials.
+							</p>
+						</div>
+					</aside>
+				</div>
+			</section>
+
+	<!-- EXECUTIVE BRIEFING PANEL -->
+	<section id="briefing-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div>
+				<h1 class="cc-panel-title">Executive Briefing</h1>
+				<p class="cc-panel-subtitle">AI-generated daily narrative of your operation.</p>
+			</div>
+		</div>
+		<div id="briefing-panel-content">
+			<!-- Hook your existing briefing UI here -->
+		</div>
+	</section>
+
+	<!-- AI RULES & BRAND VOICE PANEL -->
+	<section id="ai-rules-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div>
+				<h1 class="cc-panel-title">AI Rules & Brand Voice</h1>
+				<p class="cc-panel-subtitle">Control how the system reasons and communicates.</p>
+			</div>
+		</div>
+		<div id="ai-rules-panel-content">
+			<!-- Hook ai-rules.html content here if desired -->
+		</div>
+	</section>
+
+	<!-- AUTOMATION RULES PANEL -->
+	<section id="automation-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div>
+				<h1 class="cc-panel-title">Automation Rules</h1>
+				<p class="cc-panel-subtitle">Define triggers, flows, and self-healing logic.</p>
+			</div>
+		</div>
+		<div id="automation-panel-content">
+			<!-- Hook automation rules UI here -->
+		</div>
+	</section>
+
+	<!-- EXCEPTIONS PANEL -->
+	<section id="exceptions-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div>
+				<h1 class="cc-panel-title">Exceptions & Risk</h1>
+				<p class="cc-panel-subtitle">Monitor and triage operational risk in real time.</p>
+			</div>
+		</div>
+		<div id="exceptions-panel-content">
+			<!-- Hook exceptions UI here -->
+		</div>
+	</section>
+
+	<!-- FINANCIALS PANEL -->
+	<section id="financials-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div>
+				<h1 class="cc-panel-title">Financials</h1>
+				<p class="cc-panel-subtitle">Margin, cost, and revenue intelligence.</p>
+			</div>
+		</div>
+		<div id="financials-panel-content">
+			<!-- Hook financials UI here -->
+		</div>
+	</section>
+
+	<!-- WAREHOUSE PANEL -->
+	<section id="warehouse-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div>
+				<h1 class="cc-panel-title">Warehouse Ops</h1>
+				<p class="cc-panel-subtitle">Dock, inventory, and SLA performance.</p>
+			</div>
+		</div>
+		<div id="warehouse-panel-content">
+			<!-- Hook warehouse UI here -->
+		</div>
+	</section>
+
+	<!-- OPS KPIs PANEL -->
+	<section id="ops-kpis-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div>
+				<h1 class="cc-panel-title">Ops KPIs</h1>
+				<p class="cc-panel-subtitle">High-level operational performance metrics.</p>
+			</div>
+		</div>
+		<div id="ops-kpis-panel-content">
+			<!-- Hook KPI charts here -->
+		</div>
+	</section>
+
+	<!-- ALERTS PANEL -->
+	<section id="alerts-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div>
+				<h1 class="cc-panel-title">Alerts</h1>
+				<p class="cc-panel-subtitle">Critical events requiring attention.</p>
+			</div>
+		</div>
+		<div id="alerts-panel-content">
+			<!-- Hook alerts UI here -->
+		</div>
+	</section>
+
+	<!-- Navigation Hub -->
+	<section id="navigation-panel" class="cc-panel panel cc-panel--hidden">
+		<div class="cc-panel-header">
+			<div>
+				<h2 class="cc-panel-title">System Navigation</h2>
+				<p class="cc-panel-subtitle">Access core modules by function: Jump, Operate, Manage, Maintain.</p>
+			</div>
+		</div>
+
+		<div class="cc-tab-bar">
+			<button class="cc-tab" data-tab="jump-tab">Jump</button>
+			<button class="cc-tab" data-tab="operate-tab">Operate</button>
+			<button class="cc-tab" data-tab="manage-tab">Manage</button>
+			<button class="cc-tab" data-tab="maintain-tab">Maintain</button>
+		</div>
+
+		<div class="cc-tab-content" id="jump-tab">
+			<div class="cc-grid">
+					<div class="cc-card" data-panel="favorites-panel">Favorites</div>
+					<div class="cc-card" data-panel="recent-items-panel">Recent Items</div>
+					<div class="cc-card" data-panel="recent-modules-panel">Recent Modules</div>
+			</div>
+		</div>
+
+		<div class="cc-tab-content cc-tab--hidden" id="operate-tab">
+			<div class="cc-grid">
+					<div class="cc-card" data-panel="schedules-panel">S: Schedules</div>
+					<div class="cc-card" data-panel="forwarding-panel">F: Forwarding</div>
+					<div class="cc-card" data-panel="customs-panel">C: Customs</div>
+					<div class="cc-card" data-panel="transport-panel">T: Transport</div>
+					<div class="cc-card" data-panel="warehouse-panel">W: Warehouse</div>
+					<div class="cc-card" data-panel="liner-agency-panel">L: Liner & Agency</div>
+			</div>
+		</div>
+
+		<div class="cc-tab-content cc-tab--hidden" id="manage-tab">
+			<div class="cc-grid">
+					<div class="cc-card" data-panel="sales-marketing-panel">M: Sales & Marketing</div>
+					<div class="cc-card" data-panel="tariffs-rates-panel">T: Tariffs & Rates</div>
+					<div class="cc-card" data-panel="workflow-process-panel">W: Workflow & Process</div>
+					<div class="cc-card" data-panel="docmanager-panel">D: DocManager</div>
+					<div class="cc-card" data-panel="receivables-panel">R: Receivables</div>
+					<div class="cc-card" data-panel="payables-panel">P: Payables</div>
+					<div class="cc-card" data-panel="cashbook-panel">C: Cash Book</div>
+					<div class="cc-card" data-panel="jobcosting-panel">J: Job Costing</div>
+					<div class="cc-card" data-panel="general-ledger-panel">G: General Ledger</div>
+					<div class="cc-card" data-panel="budgets-panel">B: Budgets</div>
+					<div class="cc-card" data-panel="bi-analytics-panel">A: Business Intelligence & Analytics</div>
+			</div>
+		</div>
+
+		<div class="cc-tab-content cc-tab--hidden" id="maintain-tab">
+			<div class="cc-grid">
+					<div class="cc-card" data-panel="master-data-panel">D: Master Data</div>
+					<div class="cc-card" data-panel="reference-files-panel">R: Reference Files</div>
+					<div class="cc-card" data-panel="sales-marketing-panel">M: Sales & Marketing</div>
+					<div class="cc-card" data-panel="tariffs-rates-panel">T: Tariffs & Rates</div>
+					<div class="cc-card" data-panel="performance-mgmt-panel">P: Performance Management</div>
+					<div class="cc-card" data-panel="locations-panel">L: Locations</div>
+					<div class="cc-card" data-panel="account-panel">A: Account</div>
+					<div class="cc-card" data-panel="customs-panel">C: Customs</div>
+					<div class="cc-card" data-panel="warehouse-panel">W: Warehouse</div>
+					<div class="cc-card" data-panel="hr-panel">H: Human Resources</div>
+					<div class="cc-card" data-panel="workflow-manager-panel">K: Workflow Manager</div>
+					<div class="cc-card" data-panel="archive-manager-panel">Z: Archive Manager</div>
+					<div class="cc-card" data-panel="user-admin-panel">U: User Admin</div>
+					<div class="cc-card" data-panel="system-panel">S: System</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Agent Status -->
+	<section id="agents-panel" class="panel" style="display:none;">
+	  <h2>Agent Status</h2>
+	  <div id="agent-status-root"></div>
+	</section>
+
+	<!-- Automation Rules -->
+	<section id="automation-rules-panel" class="panel" style="display:none;">
+	  <h2>Automation Rules</h2>
+	  <div id="automation-rules-root"></div>
+	</section>
+
+	<!-- Executive Briefing -->
+	<section id="executive-briefing-panel" class="panel" style="display:none;">
+	  <h2>Executive Briefing</h2>
+	  <div id="executive-briefing-root"></div>
+	</section>
+
+	<!-- AI Rules & Brand Voice -->
+	<section id="ai-rules-panel" class="panel" style="display:none;">
+	  <h2>AI Rules & Brand Voice</h2>
+	  <div id="ai-rules-root"></div>
+	</section>
+
+	<!-- Shipment Search -->
+	<section id="shipment-search-panel" class="panel" style="display:none;">
+	  <h2>Shipment Search</h2>
+	  <div id="shipment-search-root"></div>
+	</section>
+
+	<!-- Shipments Table -->
+	<section id="shipments-table-panel" class="panel" style="display:none;">
+	  <h2>Shipments Table</h2>
+	  <div id="shipments-table-root"></div>
+	</section>
+
+	<!-- Documents -->
+	<section id="documents-panel" class="panel" style="display:none;">
+	  <h2>Documents</h2>
+	  <div id="documents-root"></div>
+	</section>
+</main>
+<script type="module" src="app.js?v=4"></script>
+</div>
+
+
+
+				<!-- Agent Status Stream Panel -->
+				<div id="agent-status-panel" class="panel hidden">
+					<h2>Agent Status Console</h2>
+
+					<div class="agent-status-header">
+						<button onclick="startAgentStatusStream()">Start Stream</button>
+						<button onclick="stopAgentStatusStream()">Stop Stream</button>
+						<button onclick="clearAgentStatusLog()">Clear Log</button>
+					</div>
+
+					<div id="agent-status-cards" class="agent-status-cards"></div>
+
+					<h3>Raw Stream Log</h3>
+					<pre id="agent-status-log"></pre>
+				</div>
+
+				<!-- Automation Rules Panel -->
+				<div id="automation-rules-panel" class="panel hidden">
+									 <h2>Automation
+
+									 <form id="automation-rule-form" onsubmit="return submitAutomationRule(event)">
+										 <!-- Existing rule fields here (name, trigger, threshold, action, target) -->
+
+										 <label for="rule-conditions">Conditions (optional)</label>
+										 <textarea id="rule-conditions" rows="3" placeholder="e.g., carrier == 'X' AND lane == 'PHX-LAX'"></textarea>
+
+										 <label>
+											 <input type="checkbox" id="rule-dry-run" />
+											 Dry run only (simulate without executing)
+										 </label>
+
+										 <!-- Submit button should be here -->
+									 </form>
+
+					<h3>Rule Preview</h3>
+					<pre id="automation-rule-preview"></pre>
+
+					<h3>Rule History</h3>
+					<ul id="automation-rule-history"></ul>
+
+		</div> <!-- end content -->
+
+</div> <!-- end layout -->
+
+<!-- Modal -->
+<div id="event-modal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">×</span>
+        <pre id="modal-body"></pre>
+    </div>
+</div>
+
+	<script type="module" src="app.js?v=4"></script>
+</body>
+</html>

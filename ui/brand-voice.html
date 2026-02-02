@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brand Voice Management - Ops Service</title>
+    <link rel="stylesheet" href="/ui/style.css" />
+    <link rel="icon" href="/favicon.ico" />
+    <!-- Shared styles moved to /ui/style.css -->
+  </head>
+  <body>
+    <div class="voices-container">
+      <div class="voices-header">
+        <h1>Brand Voice Management</h1>
+        <button class="btn btn-primary" onclick="showCreateForm()">
+          Create New Brand Voice
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters">
+        <div class="filter-group">
+          <label class="filter-label">Status</label>
+          <select
+            class="filter-select"
+            id="statusFilter"
+            onchange="applyFilters()"
+          >
+            <option value="">All Status</option>
+            <option value="true">Active</option>
+            <option value="false">Inactive</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Tag</label>
+          <select
+            class="filter-select"
+            id="tagFilter"
+            onchange="applyFilters()"
+          >
+            <option value="">All Tags</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Create Brand Voice Form -->
+      <div class="create-voice-form" id="createForm" style="display: none">
+        <h2>Create New Brand Voice</h2>
+        <form onsubmit="createBrandVoice(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Voice Name</label>
+              <input type="text" class="form-input" id="voiceName" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Priority</label>
+              <input
+                type="number"
+                class="form-input"
+                id="voicePriority"
+                value="1"
+                min="1"
+                max="100"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea
+              class="form-textarea"
+              id="voiceDescription"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Tone</label>
+              <input
+                type="text"
+                class="form-input"
+                id="voiceTone"
+                placeholder="e.g., professional, friendly, formal"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Style</label>
+              <input
+                type="text"
+                class="form-input"
+                id="voiceStyle"
+                placeholder="e.g., concise, detailed, conversational"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Vocabulary (JSON array)</label>
+            <textarea
+              class="form-textarea"
+              id="voiceVocabulary"
+              placeholder='["word1", "word2", "phrase1", "phrase2"]'
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Rules (JSON)</label>
+            <textarea
+              class="form-textarea"
+              id="voiceRules"
+              placeholder='{"capitalization": "title_case", "punctuation": "strict", "formality_level": "high"}'
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tags (comma-separated)</label>
+            <input
+              type="text"
+              class="form-input"
+              id="voiceTags"
+              placeholder="marketing, customer-service, formal"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="voiceActive" checked /> Active
+            </label>
+          </div>
+
+          <div class="voice-actions">
+            <button type="submit" class="btn btn-primary">
+              Create Brand Voice
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="hideCreateForm()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Brand Voices Grid -->
+      <div id="voicesGrid" class="voices-grid">
+        <div class="loading">Loading brand voices...</div>
+      </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div class="application-modal" id="applicationModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">Apply Brand Voice</h2>
+          <button class="close-modal" onclick="closeApplicationModal()">
+            &times;
+          </button>
+        </div>
+        <div id="applicationContent">
+          <div class="form-group">
+            <label class="form-label">Content to Process</label>
+            <textarea
+              class="form-textarea"
+              id="contentToProcess"
+              placeholder="Enter the text content to apply brand voice to..."
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Context (JSON, optional)</label>
+            <textarea
+              class="form-textarea"
+              id="applicationContext"
+              placeholder='{"audience": "customers", "channel": "email"}'
+            ></textarea>
+          </div>
+          <div class="voice-actions">
+            <button class="btn btn-primary" onclick="applyBrandVoice()">
+              Apply Voice
+            </button>
+            <button class="btn btn-secondary" onclick="closeApplicationModal()">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentVoiceId = null;
+      let voices = [];
+      let voiceTags = [];
+
+      // Initialize the page
+      document.addEventListener("DOMContentLoaded", function () {
+        loadBrandVoices();
+        loadFilters();
+      });
+
+      // Load brand voices from API
+      async function loadBrandVoices() {
+        try {
+          const response = await authFetch("/api/brand-voices/");
+          voices = await response.json();
+          renderVoices();
+        } catch (error) {
+          console.error("Error loading brand voices:", error);
+          document.getElementById("voicesGrid").innerHTML =
+            '<div class="error-message">Error loading brand voices</div>';
+        }
+      }
+
+      // Load filter options
+      async function loadFilters() {
+        try {
+          const tagsResponse = await authFetch("/api/brand-voices/tags");
+          voiceTags = await tagsResponse.json();
+
+          const tagFilter = document.getElementById("tagFilter");
+          voiceTags.forEach((tag) => {
+            const option = document.createElement("option");
+            option.value = tag;
+            option.textContent = tag;
+            tagFilter.appendChild(option);
+          });
+        } catch (error) {
+          console.error("Error loading filters:", error);
+        }
+      }
+
+      // Apply filters
+      function applyFilters() {
+        const statusFilter = document.getElementById("statusFilter").value;
+        const tagFilter = document.getElementById("tagFilter").value;
+
+        let filteredVoices = voices;
+
+        if (statusFilter !== "") {
+          const isActive = statusFilter === "true";
+          filteredVoices = filteredVoices.filter(
+            (voice) => voice.is_active === isActive,
+          );
+        }
+
+        if (tagFilter) {
+          filteredVoices = filteredVoices.filter(
+            (voice) => voice.tags && voice.tags.includes(tagFilter),
+          );
+        }
+
+        renderVoices(filteredVoices);
+      }
+
+      // Render voices grid
+      function renderVoices(voicesToRender = voices) {
+        const grid = document.getElementById("voicesGrid");
+
+        if (voicesToRender.length === 0) {
+          grid.innerHTML =
+            '<div class="voice-card">No brand voices found matching the current filters.</div>';
+          return;
+        }
+
+        grid.innerHTML = voicesToRender
+          .map(
+            (voice) => `
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <h3 class="voice-title">${voice.name}</h3>
+                        <span class="voice-status ${voice.is_active ? "status-active" : "status-inactive"}">
+                            ${voice.is_active ? "Active" : "Inactive"}
+                        </span>
+                    </div>
+
+                    <p class="voice-description">${voice.description}</p>
+
+                    <div class="voice-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Tone:</span>
+                            <span class="detail-value">${voice.tone}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Style:</span>
+                            <span class="detail-value">${voice.style}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Priority:</span>
+                            <span class="detail-value">${voice.priority}</span>
+                        </div>
+                    </div>
+
+                    <div class="voice-stats">
+                        <div class="stat-item">Created: <span class="stat-value">${new Date(voice.created_at).toLocaleDateString()}</span></div>
+                    </div>
+
+                    <div class="voice-actions">
+                        <button class="btn btn-secondary" onclick="openApplicationModal(${voice.id})">Test</button>
+                        <button class="btn ${voice.is_active ? "btn-danger" : "btn-success"}" onclick="toggleVoiceStatus(${voice.id})">
+                            ${voice.is_active ? "Deactivate" : "Activate"}
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteBrandVoice(${voice.id})">Delete</button>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      // Show create brand voice form
+      function showCreateForm() {
+        document.getElementById("createForm").style.display = "block";
+      }
+
+      // Hide create brand voice form
+      function hideCreateForm() {
+        document.getElementById("createForm").style.display = "none";
+        document.getElementById("createForm").querySelector("form").reset();
+      }
+
+      // Create new brand voice
+      async function createBrandVoice(event) {
+        event.preventDefault();
+
+        const voiceData = {
+          name: document.getElementById("voiceName").value,
+          description: document.getElementById("voiceDescription").value,
+          tone: document.getElementById("voiceTone").value,
+          style: document.getElementById("voiceStyle").value,
+          vocabulary: JSON.parse(
+            document.getElementById("voiceVocabulary").value,
+          ),
+          rules: JSON.parse(document.getElementById("voiceRules").value),
+          priority: parseInt(document.getElementById("voicePriority").value),
+          is_active: document.getElementById("voiceActive").checked,
+          tags: document
+            .getElementById("voiceTags")
+            .value.split(",")
+            .map((tag) => tag.trim())
+            .filter((tag) => tag),
+        };
+
+        try {
+          const response = await authFetch("/api/brand-voices/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(voiceData),
+          });
+
+          if (response.ok) {
+            hideCreateForm();
+            loadBrandVoices();
+            loadFilters();
+            showMessage("Brand voice created successfully!", "success");
+          } else {
+            const error = await response.json();
+            showMessage(
+              "Error creating brand voice: " +
+                (error.detail || "Unknown error"),
+              "error",
+            );
+          }
+        } catch (error) {
+          console.error("Error creating brand voice:", error);
+          showMessage("Error creating brand voice", "error");
+        }
+      }
+
+      // Toggle voice status
+      async function toggleVoiceStatus(voiceId) {
+        const voice = voices.find((v) => v.id === voiceId);
+        if (!voice) return;
+
+        const action = voice.is_active ? "deactivate" : "activate";
+        const endpoint = `/api/brand-voices/${voiceId}/${action}`;
+
+        try {
+          const response = await authFetch(endpoint, { method: "POST" });
+
+          if (response.ok) {
+            voice.is_active = !voice.is_active;
+            renderVoices();
+            showMessage(`Brand voice ${action}d successfully!`, "success");
+          } else {
+            showMessage("Error updating brand voice status", "error");
+          }
+        } catch (error) {
+          console.error("Error updating brand voice status:", error);
+          showMessage("Error updating brand voice status", "error");
+        }
+      }
+
+      // Delete brand voice
+      async function deleteBrandVoice(voiceId) {
+        if (!confirm("Are you sure you want to delete this brand voice?"))
+          return;
+
+        try {
+          const response = await authFetch(`/api/brand-voices/${voiceId}`, {
+            method: "DELETE",
+          });
+
+          if (response.ok) {
+            voices = voices.filter((v) => v.id !== voiceId);
+            renderVoices();
+            loadFilters();
+            showMessage("Brand voice deleted successfully!", "success");
+          } else {
+            showMessage("Error deleting brand voice", "error");
+          }
+        } catch (error) {
+          console.error("Error deleting brand voice:", error);
+          showMessage("Error deleting brand voice", "error");
+        }
+      }
+
+      // Open application modal
+      function openApplicationModal(voiceId) {
+        currentVoiceId = voiceId;
+        document.getElementById("applicationModal").style.display = "block";
+        document.getElementById("contentToProcess").value = "";
+        document.getElementById("applicationContext").value = "";
+        document.getElementById("applicationContent").innerHTML = `
+                <div class="form-group">
+                    <label class="form-label">Content to Process</label>
+                    <textarea class="form-textarea" id="contentToProcess" placeholder="Enter the text content to apply brand voice to..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Context (JSON, optional)</label>
+                    <textarea class="form-textarea" id="applicationContext" placeholder='{"audience": "customers", "channel": "email"}'></textarea>
+                </div>
+                <div class="voice-actions">
+                    <button class="btn btn-primary" onclick="applyBrandVoice()">Apply Voice</button>
+                    <button class="btn btn-secondary" onclick="closeApplicationModal()">Cancel</button>
+                </div>
+            `;
+      }
+
+      // Close application modal
+      function closeApplicationModal() {
+        document.getElementById("applicationModal").style.display = "none";
+        currentVoiceId = null;
+      }
+
+      // Apply brand voice
+      async function applyBrandVoice() {
+        const content = document.getElementById("contentToProcess").value;
+        let context = {};
+
+        try {
+          const contextValue = document
+            .getElementById("applicationContext")
+            .value.trim();
+          if (contextValue) {
+            context = JSON.parse(contextValue);
+          }
+
+          const response = await authFetch(
+            `/api/brand-voices/${currentVoiceId}/apply`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ content, context }),
+            },
+          );
+
+          const result = await response.json();
+
+          document.getElementById("applicationContent").innerHTML = `
+                    <div class="application-result result-success">
+                        <h3>Brand Voice Applied Successfully</h3>
+                        <p><strong>Confidence:</strong> ${(result.confidence_score * 100).toFixed(1)}%</p>
+                        <p><strong>Processing Time:</strong> ${result.processing_time.toFixed(3)}s</p>
+                        <div style="margin-top: 15px;">
+                            <h4>Original Content:</h4>
+                            <div style="background: #f8fafc; padding: 10px; border-radius: 4px; margin-bottom: 10px; font-style: italic;">${content}</div>
+                            <h4>Processed Content:</h4>
+                            <div style="background: #f0fdf4; padding: 10px; border-radius: 4px; border-left: 4px solid #10b981;">${result.processed_content}</div>
+                        </div>
+                    </div>
+                    <div class="voice-actions">
+                        <button class="btn btn-secondary" onclick="openApplicationModal(${currentVoiceId})">Test Again</button>
+                        <button class="btn btn-secondary" onclick="closeApplicationModal()">Close</button>
+                    </div>
+                `;
+        } catch (error) {
+          console.error("Error applying brand voice:", error);
+          document.getElementById("applicationContent").innerHTML = `
+                    <div class="error-message">Error applying brand voice: ${error.message}</div>
+                    <div class="voice-actions">
+                        <button class="btn btn-secondary" onclick="openApplicationModal(${currentVoiceId})">Try Again</button>
+                        <button class="btn btn-secondary" onclick="closeApplicationModal()">Close</button>
+                    </div>
+                `;
+        }
+      }
+
+      // Show message
+      function showMessage(message, type) {
+        const messageDiv = document.createElement("div");
+        messageDiv.className =
+          type === "success" ? "success-message" : "error-message";
+        messageDiv.textContent = message;
+        messageDiv.style.position = "fixed";
+        messageDiv.style.top = "20px";
+        messageDiv.style.right = "20px";
+        messageDiv.style.zIndex = "1001";
+
+        document.body.appendChild(messageDiv);
+        setTimeout(() => document.body.removeChild(messageDiv), 5000);
+      }
+
+      // Authenticated fetch function (assuming it's defined in main app.js)
+      async function authFetch(url, options = {}) {
+        // This should be implemented based on your authentication system
+        // For now, just use regular fetch
+        return fetch(url, {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            ...options.headers,
+          },
+        });
+      }
+    </script>
+  </body>
+</html>

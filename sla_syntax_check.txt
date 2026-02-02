@@ -1,0 +1,4 @@
+  File ".\ops-service\app\sla.py", line 45
+    for result: Dict[str, Any] in results:
+              ^
+SyntaxError: invalid syntax

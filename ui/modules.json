@@ -1,0 +1,8 @@
+{
+  "modules": {
+    "ai_rules": "/ui/ai_rules.js",
+    "state_persistence": "/ui/state_persistence.js",
+    "briefing": "/ui/briefing.js"
+  },
+  "version": "dev"
+}

@@ -1,0 +1,987 @@
+});
+console.log("🔥 app.js is executing");
+import {
+  clearAgentStatusLog,
+  startAgentStatusStream,
+  stopAgentStatusStream,
+} from "./modules/agents.js";
+import { saveAIRules } from "./modules/ai_rules.js";
+import * as backendOps from "./modules/backend_ops.js";
+import { showToast } from "./modules/notifications.js";
+import { initShipmentsTable } from "./modules/shipments_table.js";
+window.openShipmentDetails = function (shipmentId) {
+  console.log("Loading shipment:", shipmentId);
+
+  // Hide all panels
+  document.querySelectorAll(".panel").forEach((p) => {
+    p.style.display = "none";
+  });
+
+  // Show the shipment detail panel
+  const detailPanel = document.getElementById("shipment-detail-panel");
+  if (detailPanel) {
+    detailPanel.style.display = "block";
+  }
+
+  // Load shipment data (stub for now)
+  loadShipmentById(shipmentId);
+};
+
+function loadShipmentById(shipmentId) {
+  console.log("Stub: loadShipmentById called for", shipmentId);
+
+  const container = document.getElementById("shipment-detail-content");
+  if (!container) return;
+  // For now, just render mock content
+  container.innerHTML = `
+import {
+  authFetch,
+  connectStream,
+  formatShipmentId,
+  handleGlobalSearch,
+  loadReplay,
+  loadStats,
+  logout,
+  openDashboard,
+  renderGlobalSearchResults,
+  runGlobalSearch,
+  toggleTheme,
+} from "./modules/core.js";
+    <p><strong>Shipment ID:</strong> ${shipmentId}</p>
+    <p><strong>Status:</strong> In Transit</p>
+    <p><strong>Origin:</strong> Los Angeles</p>
+    <p><strong>Destination:</strong> Chicago</p>
+    <p><strong>ETA:</strong> 2026-02-01</p>
+  `;
+}
+console.log("app.js loaded");
+window.backendOps = backendOps;
+
+import { submitAutomationRule } from "./modules/automation.js";
+import { loadBriefingFromUI } from "./modules/briefing.js";
+
+window.currentShipmentId = null;
+
+window.loadShipmentDetails = function (shipmentId) {
+  window.currentShipmentId = shipmentId;
+
+  const headerContainer = document.getElementById("shipment-header");
+  if (headerContainer && typeof fetchShipmentHeader === "function") {
+    fetchShipmentHeader(shipmentId).then((res) => {
+      const headerData = res && res.data ? res.data : {};
+      const status = (headerData.status || "").toLowerCase();
+      if (status === "on time") {
+        headerData.statusClass = "status-on-time";
+        headerData.statusLabel = "On Time";
+      } else if (status === "at risk") {
+        headerData.statusClass = "status-at-risk";
+        headerData.statusLabel = "At Risk";
+      } else if (status === "delayed") {
+        headerData.statusClass = "status-delayed";
+        headerData.statusLabel = "Delayed";
+      } else if (status === "in transit") {
+        headerData.statusClass = "status-in-transit";
+        headerData.statusLabel = "In Transit";
+      } else {
+        headerData.statusClass = "status-unknown";
+        headerData.statusLabel = "Unknown";
+      }
+      renderUnifiedShipmentHeader(headerContainer, headerData);
+      const actionsContainer = document.getElementById("shipment-actions");
+      if (actionsContainer && typeof renderShipmentActions === "function") {
+        renderShipmentActions(actionsContainer);
+      }
+    });
+  }
+
+  // Core panels
+  if (typeof refreshDeepVisuals === "function") {
+    refreshDeepVisuals();
+  }
+  if (typeof refreshShipmentMilestones === "function") {
+    refreshShipmentMilestones(shipmentId);
+  }
+  if (typeof refreshShipmentDocuments === "function") {
+    refreshShipmentDocuments(shipmentId);
+  }
+  if (typeof refreshShipmentExceptions === "function") {
+    refreshShipmentExceptions(shipmentId);
+  }
+  if (typeof refreshShipmentFinancials === "function") {
+    refreshShipmentFinancials(shipmentId);
+  }
+  if (typeof refreshShipmentNotes === "function") {
+    refreshShipmentNotes(shipmentId);
+  }
+
+  // AI + Timeline
+  if (typeof refreshShipmentAISummary === "function") {
+    refreshShipmentAISummary(shipmentId);
+  }
+  if (typeof refreshShipmentEventTimeline === "function") {
+    refreshShipmentEventTimeline(shipmentId);
+  }
+
+  // Predictive Risk
+  if (typeof refreshShipmentRisk === "function") {
+    refreshShipmentRisk(shipmentId);
+  }
+  if (typeof refreshShipmentAudit === "function") {
+    refreshShipmentAudit(shipmentId);
+  }
+  if (typeof refreshShipmentActivity === "function") {
+    refreshShipmentActivity(shipmentId);
+  }
+  if (typeof refreshShipmentHealth === "function") {
+    refreshShipmentHealth(shipmentId);
+  }
+  if (typeof refreshShipmentSLA === "function") {
+    refreshShipmentSLA(shipmentId);
+  }
+
+  window.refreshShipmentSLA = refreshShipmentSLA;
+};
+
+async function testScheduleRule() {
+  const log = document.getElementById("automation-rule-log");
+  log.textContent = "Scheduling test rule...\n";
+
+  const rule = {
+    name: "Auto-escalate SLA breaches",
+    trigger: { type: "sla_breach", threshold_minutes: 30 },
+    action: { type: "notify", channel: "email", to: "ops@example.com" },
+  };
+
+  const result = await scheduleAutomationRule(rule);
+  log.textContent += JSON.stringify(result, null, 2);
+}
+
+async function testLoadBriefing() {
+  const log = document.getElementById("executive-briefing-log");
+  log.textContent = "Loading executive briefing...\n";
+
+  const result = await loadExecutiveAIBriefing({
+    horizon: "24h",
+    focus: ["sla", "agents", "exceptions"],
+  });
+
+  log.textContent += JSON.stringify(result, null, 2);
+}
+
+import {
+  authFetch,
+  connectStream,
+  formatShipmentId,
+  handleGlobalSearch,
+  loadReplay,
+  loadStats,
+  logout,
+  openDashboard,
+  renderGlobalSearchResults,
+  runGlobalSearch,
+  toggleTheme,
+} from "./modules/core.js";
+
+import {
+  loadShipmentWarehouse,
+  renderWarehouseAI,
+  renderWarehouseAudit,
+  renderWarehouseDocuments,
+  renderWarehouseInventory,
+  renderWarehousePutaway,
+  showWarehouseTab,
+} from "./modules/warehouse.js";
+
+import {
+  loadShipmentDomestic,
+  renderDomesticAI,
+  renderDomesticAudit,
+  renderDomesticDelivery,
+  renderDomesticDetails,
+  renderDomesticDocuments,
+  renderDomesticPickup,
+  renderDomesticRouting,
+  showDomesticTab,
+} from "./modules/domestic.js";
+
+import {
+  loadShipmentBrokerage,
+  renderBrokerageAI,
+  renderBrokerageAudit,
+  renderBrokerageDetails,
+  renderBrokerageDocuments,
+  renderBrokerageDuties,
+  renderBrokerageEntry,
+  showBrokerageTab,
+} from "./modules/brokerage.js";
+
+import {
+  loadShipmentOps,
+  renderOpsAI,
+  renderOpsAudit,
+  renderOpsDocuments,
+  renderOpsMetrics,
+  renderOpsParties,
+  renderOpsRouting,
+} from "./modules/ops.js";
+
+import {
+  filterShipmentsBySla,
+  loadSlaPanel,
+  renderSlaPanel,
+} from "./modules/sla.js";
+
+import {
+  createApiKey,
+  downloadCsvReport,
+  downloadJsonReport,
+  initDashboard,
+  loadAgentStatus,
+  loadApiKeys,
+  loadExecutiveBriefing,
+  loadOpsSummary,
+  loadPendingActions,
+  loadShipments,
+  processAction,
+  runAgent,
+  runAgentCommand,
+  runAutomation,
+  setupPanelInteractivity,
+} from "./modules/dashboard.js";
+
+import { replayShipment } from "./modules/agents.js";
+import { revokeApiKey } from "./modules/api.js";
+
+// Re-export globals for HTML event handlers
+window.loadReplay = loadReplay;
+window.loadStats = loadStats;
+window.openDashboard = openDashboard;
+window.formatShipmentId = formatShipmentId;
+window.toggleTheme = toggleTheme;
+window.logout = logout;
+window.authFetch = authFetch;
+window.connectStream = connectStream;
+
+window.handleGlobalSearch = handleGlobalSearch;
+window.runGlobalSearch = runGlobalSearch;
+window.renderGlobalSearchResults = renderGlobalSearchResults;
+window.showWarehouseTab = showWarehouseTab;
+window.loadShipmentWarehouse = loadShipmentWarehouse;
+window.renderWarehousePutaway = renderWarehousePutaway;
+window.renderWarehouseInventory = renderWarehouseInventory;
+window.renderWarehouseDocuments = renderWarehouseDocuments;
+window.renderWarehouseAudit = renderWarehouseAudit;
+window.renderWarehouseAI = renderWarehouseAI;
+window.showDomesticTab = showDomesticTab;
+window.loadShipmentDomestic = loadShipmentDomestic;
+window.renderDomesticDetails = renderDomesticDetails;
+window.renderDomesticPickup = renderDomesticPickup;
+window.renderDomesticDelivery = renderDomesticDelivery;
+window.renderDomesticRouting = renderDomesticRouting;
+window.renderDomesticDocuments = renderDomesticDocuments;
+window.renderDomesticAudit = renderDomesticAudit;
+window.renderDomesticAI = renderDomesticAI;
+window.showBrokerageTab = showBrokerageTab;
+window.loadShipmentBrokerage = loadShipmentBrokerage;
+window.renderBrokerageDetails = renderBrokerageDetails;
+window.renderBrokerageDocuments = renderBrokerageDocuments;
+window.renderBrokerageEntry = renderBrokerageEntry;
+window.renderBrokerageDuties = renderBrokerageDuties;
+window.renderBrokerageAudit = renderBrokerageAudit;
+window.renderBrokerageAI = renderBrokerageAI;
+window.loadShipmentOps = loadShipmentOps;
+window.renderOpsParties = renderOpsParties;
+window.renderOpsAI = renderOpsAI;
+window.renderOpsAudit = renderOpsAudit;
+window.renderOpsDocuments = renderOpsDocuments;
+window.renderOpsMetrics = renderOpsMetrics;
+window.renderOpsRouting = renderOpsRouting;
+window.loadSlaPanel = loadSlaPanel;
+window.renderSlaPanel = renderSlaPanel;
+window.filterShipmentsBySla = filterShipmentsBySla;
+window.loadShipments = loadShipments;
+window.loadOpsSummary = loadOpsSummary;
+window.runAutomation = runAutomation;
+window.runAgentCommand = runAgentCommand;
+window.loadApiKeys = loadApiKeys;
+window.createApiKey = createApiKey;
+window.downloadJsonReport = downloadJsonReport;
+window.downloadCsvReport = downloadCsvReport;
+window.loadAgentStatus = loadAgentStatus;
+window.runAgent = runAgent;
+window.loadPendingActions = loadPendingActions;
+window.processAction = processAction;
+window.loadExecutiveBriefing = loadExecutiveBriefing;
+window.setupPanelInteractivity = setupPanelInteractivity;
+window.initDashboard = initDashboard;
+window.revokeApiKey = revokeApiKey;
+
+window.submitAutomationRule = submitAutomationRule;
+
+window.loadBriefingFromUI = loadBriefingFromUI;
+window.saveAIRules = saveAIRules;
+window.showToast = showToast;
+window.replayShipment = replayShipment;
+
+import { scheduleAutomationRule } from "./modules/automation.js";
+import { loadExecutiveAIBriefing } from "./modules/briefing.js";
+import { loadFiltersState, saveFiltersState } from "./modules/filters.js";
+import {
+  fetchShipmentHeader,
+  renderShipmentActions,
+  renderUnifiedShipmentHeader,
+} from "./modules/shipment_header.js";
+import {
+  renderBrokerageSpecific,
+  renderDomesticSpecific,
+  renderOpsSpecific,
+  renderWarehouseSpecific,
+} from "./modules/shipment_specific.js";
+import { loadShipmentDetails } from "./modules/shipments_table.js";
+
+import {
+  generateCaseSummaryAI,
+  generateClockwiseShiftingAI,
+  generateShipwormScoreAI,
+} from "./modules/ai_summaries.js";
+
+window.generateCaseSummaryAI = generateCaseSummaryAI;
+window.generateShipwormScoreAI = generateShipwormScoreAI;
+window.generateClockwiseShiftingAI = generateClockwiseShiftingAI;
+
+import {
+  runMultiAgentOrchestration,
+  runTimelineAutomation,
+} from "./modules/orchestration.js";
+
+window.runTimelineAutomation = runTimelineAutomation;
+window.runMultiAgentOrchestration = runMultiAgentOrchestration;
+
+import { previewClockwiseShift } from "./modules/clockwise_shifting.js";
+window.previewClockwiseShift = previewClockwiseShift;
+
+async function refreshSLAChart() {
+  const res = await window.backendOps.fetchSLAStats();
+  if (!res.ok || !res.data) return;
+  const items = (res.data.buckets || []).map((b) => ({
+    label: b.label,
+    value: b.count,
+  }));
+  renderBarChart("sla-analysis-chart", "SLA Breach Distribution", items);
+}
+
+async function refreshTimelineChart() {
+  const res = await window.backendOps.fetchShipwormTimeline();
+  if (!res.ok || !res.data) return;
+  const items = (res.data.events || []).map((e, idx) => ({
+    label: e.label || `T${idx + 1}`,
+    value: e.weight || 1,
+  }));
+  renderBarChart("shipworm-timeline-chart", "Timeline Density", items);
+}
+
+async function refreshScoreChart() {
+  const res = await window.backendOps.fetchShipwormScore();
+  if (!res.ok || !res.data) return;
+  const items = [
+    { label: "Score", value: res.data.score || 0 },
+    { label: "Target", value: res.data.target || 100 },
+  ];
+  renderBarChart("shipworm-score-chart", "Score vs Target", items);
+}
+
+window.refreshSLAChart = refreshSLAChart;
+window.refreshTimelineChart = refreshTimelineChart;
+window.refreshScoreChart = refreshScoreChart;
+
+// app.js — Futuristic Command Center panel orchestration (Option A)
+
+import { initAIRules } from "./modules/ai_rules.js";
+import { initAutomation } from "./modules/automation.js";
+import { initBriefing } from "./modules/briefing.js";
+import { initOpsKPIs } from "./modules/charts.js";
+import { initDocuments } from "./modules/doc_intel.js";
+import { initAlerts } from "./modules/event_bus.js";
+import { initSidebar } from "./modules/layout.js";
+import { initWarehouse } from "./modules/warehouse.js";
+
+// Registry: which function runs when a panel is opened
+const panelRegistry = {
+  "shipments-panel": function () {
+    console.log("📦 Shipments panel loaded");
+
+    const tracker = document.getElementById("shipment-tracker-list");
+    if (tracker) {
+      tracker.innerHTML = `
+        <div class="cc-list-row">
+          <strong>S000007541</strong> — CHSHA → AUSYD — <span class="cc-pill cc-pill-blue">Depart LAX</span>
+        </div>
+        <div class="cc-list-row">
+          <strong>S000007544</strong> — AUSYD → USORD — <span class="cc-pill cc-pill-blue">Depart LAX</span>
+        </div>
+        <div class="cc-list-row">
+          <strong>S000007546</strong> — GBFXT → USORD — <span class="cc-pill cc-pill-blue">Depart LAX</span>
+        </div>
+      `;
+    }
+
+    // Chart placeholders (Chart.js can be wired later)
+    // const marginCtx = document.getElementById("marginChart");
+    // const pnlCtx = document.getElementById("pnlChart");
+    // const revenueCtx = document.getElementById("revenueChart");
+  },
+  "briefing-panel": initBriefing,
+  "ai-rules-panel": initAIRules,
+  "automation-panel": initAutomation,
+  "documents-panel": initDocuments,
+  "warehouse-panel": initWarehouse,
+  "ops-kpis-panel": initOpsKPIs,
+  "alerts-panel": initAlerts,
+  "navigation-panel": function () {
+    console.log("🧭 Navigation panel loaded");
+
+    document.querySelectorAll(".cc-tab").forEach((tab) => {
+      tab.onclick = () => {
+        const target = tab.getAttribute("data-tab");
+
+        // Hide all tab content sections
+        document.querySelectorAll(".cc-tab-content").forEach((c) => {
+          c.classList.add("cc-tab--hidden");
+        });
+
+        // Show the selected tab content
+        const active = document.getElementById(target);
+        if (active) {
+          active.classList.remove("cc-tab--hidden");
+        }
+      };
+    });
+  },
+}; // closes panelRegistry
+
+// Unified showPanel implementation (single source of truth)
+function showPanel(panelId) {
+  // Hide all panels
+  document.querySelectorAll(".cc-panel, .panel").forEach((p) => {
+    if (p.classList.contains("cc-panel")) {
+      p.classList.add("cc-panel--hidden");
+    } else {
+      p.style.display = "none";
+    }
+  });
+
+  // Show the requested panel
+  const panel = document.getElementById(panelId);
+  if (panel) {
+    if (panel.classList.contains("cc-panel")) {
+      panel.classList.remove("cc-panel--hidden");
+    } else {
+      panel.style.display = "block";
+    }
+  }
+
+  // Run panel-specific logic
+  if (panelRegistry[panelId]) {
+    panelRegistry[panelId]();
+  }
+}
+// Ensure showPanel is available globally for UI wiring
+if (typeof showPanel === "function") {
+  window.showPanel = showPanel;
+}
+
+// Ensure showPanel is available globally for UI wiring
+if (typeof showPanel === "function") {
+  window.showPanel = showPanel;
+}
+// --- Global agent status and panel functions (single block, bottom of file) ---
+window.startAgentStatusStream = startAgentStatusStream;
+window.stopAgentStatusStream = stopAgentStatusStream;
+window.clearAgentStatusLog = clearAgentStatusLog;
+window.testScheduleRule = testScheduleRule;
+window.testLoadBriefing = testLoadBriefing;
+window.showPanel = showPanel;
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof initSidebar === "function") {
+    initSidebar();
+  }
+
+  // Wire all clickable elements with data-panel
+  document.querySelectorAll("[data-panel]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const panelId = el.dataset.panel;
+      if (panelId) showPanel(panelId);
+    });
+  });
+
+  // Default landing panel
+  showPanel("home-panel");
+// eslint-disable-next-line no-console
+console.log("app.js loaded and running");
+  if (typeof setupPanelInteractivity === "function") setupPanelInteractivity();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof initSidebar === "function") {
+    initSidebar();
+  }
+
+  // Wire all clickable elements with data-panel
+  document.querySelectorAll("[data-panel]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const panelId = el.dataset.panel;
+      if (panelId) showPanel(panelId);
+    });
+  });
+
+  // Default landing panel
+  showPanel("home-panel");
+
+  // eslint-disable-next-line no-console
+  console.log("app.js loaded and running");
+
+  if (typeof setupPanelInteractivity === "function") {
+    setupPanelInteractivity();
+  }
+});
+
+function initCaseFilters() {
+  const typeEl = document.getElementById("case-filter-type");
+  const statusEl = document.getElementById("case-filter-status");
+  const saved = loadFiltersState();
+
+  if (typeEl && saved.caseType) typeEl.value = saved.caseType;
+  if (statusEl && saved.caseStatus) statusEl.value = saved.caseStatus;
+
+  function persist() {
+    saveFiltersState({
+      caseType: typeEl ? typeEl.value : "",
+      caseStatus: statusEl ? statusEl.value : "",
+    });
+  }
+
+  typeEl && typeEl.addEventListener("change", persist);
+  statusEl && statusEl.addEventListener("change", persist);
+}
+
+window.initCaseFilters = initCaseFilters;
+
+import * as eventBus from "./modules/event_bus.js";
+window.eventBus = eventBus;
+
+window.addEventListener("load", () => {
+  window.eventBus.startEventBus();
+});
+
+function renderEventInspector() {
+  const log = document.getElementById("event-inspector-log");
+  if (!log) return;
+  const events = window.eventBus.getBufferedEvents().slice(0, 50);
+  log.textContent = events
+    .map(
+      (e) =>
+        `[${e.time || e.timestamp}] ${e.type} :: ${JSON.stringify(e.payload || {})}`,
+    )
+    .join("\n");
+}
+
+async function runEventReplay() {
+  const log = document.getElementById("event-inspector-log");
+  if (log) log.textContent = "Requesting replay...";
+  const res = await window.eventBus.replayEvents({ minutes: 10 });
+  if (!res.ok || !res.data || !Array.isArray(res.data.events)) {
+    if (log) log.textContent = "Replay failed.";
+    return;
+  }
+  log.textContent = res.data.events
+    .map((e) => `[REPLAY ${e.time}] ${e.type}`)
+    .join("\n");
+}
+
+window.renderEventInspector = renderEventInspector;
+window.runEventReplay = runEventReplay;
+
+import {
+  refreshPredictivePanels,
+  runWhatIfScenario,
+} from "./modules/predictive.js";
+window.refreshPredictivePanels = refreshPredictivePanels;
+window.runWhatIfScenario = runWhatIfScenario;
+
+import { refreshOpsCopilot } from "./modules/ops_copilot.js";
+window.refreshOpsCopilot = refreshOpsCopilot;
+
+import { refreshOrchestrationState } from "./modules/orchestration_state.js";
+window.refreshOrchestrationState = refreshOrchestrationState;
+
+import { refreshDeepVisuals } from "./modules/deep_visuals.js";
+window.refreshDeepVisuals = refreshDeepVisuals;
+
+import { runDocIntelForCase } from "./modules/doc_intel.js";
+window.runDocIntelForCase = runDocIntelForCase;
+
+import {
+  refreshEventCorrelations,
+  refreshEventGraph,
+} from "./modules/event_graph.js";
+
+window.refreshEventGraph = refreshEventGraph;
+window.refreshEventCorrelations = refreshEventCorrelations;
+
+function openCommandPalette() {
+  const cp = document.getElementById("command-palette");
+  const input = document.getElementById("command-input");
+  if (!cp || !input) return;
+  cp.style.display = "block";
+  input.value = "";
+  input.focus();
+  renderCommandList();
+}
+
+function closeCommandPalette() {
+  const cp = document.getElementById("command-palette");
+  if (cp) cp.style.display = "none";
+}
+
+function renderCommandList() {
+  const list = document.getElementById("command-list");
+  const input = document.getElementById("command-input");
+  if (!list || !input) return;
+  const q = input.value.toLowerCase();
+  const commands = [
+    {
+      label: "Refresh Predictive Analytics",
+      action: () =>
+        window.refreshPredictivePanels && window.refreshPredictivePanels(),
+    },
+    {
+      label: "Refresh Ops Copilot",
+      action: () =>
+        window.refreshOpsCopilot && window.refreshOpsCopilot("live"),
+    },
+    {
+      label: "Refresh API Map",
+      action: () => window.loadAPIMap && window.loadAPIMap(),
+    },
+  ];
+  list.innerHTML = "";
+  commands
+    .filter((c) => c.label.toLowerCase().includes(q))
+    .forEach((c) => {
+      const li = document.createElement("li");
+      li.textContent = c.label;
+      li.onclick = () => {
+        c.action();
+        closeCommandPalette();
+      };
+      list.appendChild(li);
+    });
+}
+
+window.toggleTheme = toggleTheme;
+window.openCommandPalette = openCommandPalette;
+
+window.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    openCommandPalette();
+  } else if (e.key === "Escape") {
+    closeCommandPalette();
+  }
+});
+
+window.addEventListener("load", () => {
+  const cmdInput = document.getElementById("command-input");
+  if (cmdInput) {
+    cmdInput.addEventListener("input", renderCommandList);
+  }
+});
+
+import {
+  disableAutoCopilot,
+  enableAutoCopilot,
+  getLastAutoSummary,
+} from "./modules/ops_copilot_agent.js";
+
+window.enableAutoCopilot = enableAutoCopilot;
+window.disableAutoCopilot = disableAutoCopilot;
+window.getLastAutoSummary = getLastAutoSummary;
+
+function showLastAutoSummary() {
+  const out = document.getElementById("ops-copilot-output");
+  if (!out) return;
+  const summary = window.getLastAutoSummary && window.getLastAutoSummary();
+  out.textContent = summary || "No auto summary yet.";
+}
+
+window.showLastAutoSummary = showLastAutoSummary;
+
+// --- Orchestration Rules Editor UI Wiring ---
+document.addEventListener("DOMContentLoaded", () => {
+  const loadBtn = document.getElementById("load-orchestration-rules-btn");
+  const saveBtn = document.getElementById("save-orchestration-rules-btn");
+  const editor = document.getElementById("orchestration-rules-editor");
+  const status = document.getElementById("orchestration-rules-status");
+  if (loadBtn && saveBtn && editor && status) {
+    loadBtn.addEventListener("click", async () => {
+      status.textContent = "Loading...";
+      try {
+        const rules = await window.loadOrchestrationRules();
+        editor.value = rules || "";
+        status.textContent = "Loaded.";
+        setTimeout(() => (status.textContent = ""), 1200);
+      } catch {
+        status.textContent = "Error loading rules.";
+      }
+    });
+    saveBtn.addEventListener("click", async () => {
+      status.textContent = "Saving...";
+      try {
+        await window.saveOrchestrationRulesFromUI(editor.value);
+        status.textContent = "Saved.";
+        setTimeout(() => (status.textContent = ""), 1200);
+      } catch {
+        status.textContent = "Error saving rules.";
+      }
+    });
+  }
+});
+
+import { runAdvancedPrediction } from "./modules/predictive_advanced.js";
+window.runAdvancedPrediction = runAdvancedPrediction;
+
+import {
+  loadOrchestrationRules,
+  saveOrchestrationRulesFromUI,
+} from "./modules/orchestration_rules.js";
+
+window.loadOrchestrationRules = loadOrchestrationRules;
+window.saveOrchestrationRulesFromUI = saveOrchestrationRulesFromUI;
+
+import { initLayoutSystem } from "./modules/layout.js";
+
+window.addEventListener("load", () => {
+  if (window.initLayoutSystem) initLayoutSystem();
+});
+
+import {
+  renderBrokerageShipment,
+  renderDomesticShipment,
+  renderOpsShipment,
+  renderWarehouseShipment,
+} from "./modules/shipment_renderers.js";
+
+function switchShipmentTab(prefix) {
+  const panel = document.getElementById("shipment-panel");
+  if (!panel) return;
+  panel.innerHTML = "";
+
+  if (prefix === "S") {
+    renderOpsShipment(panel);
+    renderOpsSpecific(panel);
+  } else if (prefix === "B") {
+    renderBrokerageShipment(panel);
+    renderBrokerageSpecific(panel);
+  } else if (prefix === "D") {
+    renderDomesticShipment(panel);
+    renderDomesticSpecific(panel);
+  } else if (prefix === "W") {
+    renderWarehouseShipment(panel);
+    renderWarehouseSpecific(panel);
+  }
+
+  if (window.currentShipmentId) {
+    loadShipmentDetails(window.currentShipmentId);
+  }
+}
+
+window.switchShipmentTab = switchShipmentTab;
+
+import { refreshShipmentMilestones } from "./modules/shipment_milestones.js";
+window.refreshShipmentMilestones = refreshShipmentMilestones;
+
+import { refreshShipmentDocuments } from "./modules/shipment_documents.js";
+window.refreshShipmentDocuments = refreshShipmentDocuments;
+
+import { refreshShipmentExceptions } from "./modules/shipment_exceptions.js";
+window.refreshShipmentExceptions = refreshShipmentExceptions;
+
+import { refreshShipmentFinancials } from "./modules/shipment_financials.js";
+window.refreshShipmentFinancials = refreshShipmentFinancials;
+
+import {
+  refreshShipmentAISummary,
+  refreshShipmentEventTimeline,
+} from "./modules/shipment_ai.js";
+
+window.refreshShipmentAISummary = refreshShipmentAISummary;
+window.refreshShipmentEventTimeline = refreshShipmentEventTimeline;
+
+import { refreshShipmentRisk } from "./modules/shipment_risk.js";
+window.refreshShipmentRisk = refreshShipmentRisk;
+
+window.addShipmentNote = function (shipmentId) {
+  const note = prompt("Enter note for shipment " + shipmentId);
+  if (note) alert("Note saved: " + note);
+};
+window.trackShipment = function (shipmentId) {
+  alert("Tracking shipment: " + shipmentId);
+};
+window.updateShipmentStatus = function (shipmentId) {
+  alert("Update status for: " + shipmentId);
+};
+
+import {
+  refreshShipmentNotes,
+  submitShipmentNote,
+} from "./modules/shipment_notes.js";
+
+window.refreshShipmentNotes = refreshShipmentNotes;
+window.submitShipmentNote = submitShipmentNote;
+
+import { refreshShipmentAudit } from "./modules/shipment_audit.js";
+window.refreshShipmentAudit = refreshShipmentAudit;
+
+import { refreshShipmentActivity } from "./modules/shipment_activity.js";
+window.refreshShipmentActivity = refreshShipmentActivity;
+
+import { refreshShipmentHealth } from "./modules/shipment_health.js";
+window.refreshShipmentHealth = refreshShipmentHealth;
+
+// Sidebar navigation wiring (ensure only one instance at the bottom)
+document.querySelectorAll(".sidebar button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const targetId = btn.getAttribute("data-target");
+    if (!targetId) return;
+
+    console.log("Switching to panel:", targetId);
+
+    document.querySelectorAll(".panel").forEach((p) => {
+      p.style.display = "none";
+    });
+
+    const targetPanel = document.getElementById(targetId);
+    if (targetPanel) {
+      targetPanel.style.display = "block";
+    }
+  });
+});
+
+// Ensure the initial panel loads on page load (only one instance)
+window.addEventListener("DOMContentLoaded", () => {
+  console.log("✅ DOMContentLoaded fired from app.js");
+
+  const first = document.querySelector(".sidebar button[data-target]");
+  if (first) first.click();
+
+  const sidebarButtons = document.querySelectorAll(
+    ".sidebar button[data-target]",
+  );
+  console.log("Sidebar buttons found:", sidebarButtons.length);
+
+  sidebarButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      console.log(
+        "Sidebar click:",
+        btn.textContent.trim(),
+        "→",
+        btn.getAttribute("data-target"),
+      );
+    });
+  });
+
+
+//
+// Expose module-scoped UI functions to the global window object
+// Appending at the end ensures these assignments run after definitions
+//
+try {
+  if (typeof showPanel === "function") window.showPanel = showPanel;
+  if (typeof initSidebar === "function") window.initSidebar = initSidebar;
+  if (typeof setupPanelInteractivity === "function") window.setupPanelInteractivity = setupPanelInteractivity;
+  if (typeof testScheduleRule === "function") window.testScheduleRule = testScheduleRule;
+  if (typeof testLoadBriefing === "function") window.testLoadBriefing = testLoadBriefing;
+  // Expose any other panel helpers you rely on
+  if (typeof renderEventInspector === "function") window.renderEventInspector = renderEventInspector;
+  if (typeof runEventReplay === "function") window.runEventReplay = runEventReplay;
+} catch (e) {
+  // Defensive no-op if module scope prevents access
+  console.warn("Global exposure guard:", e && e.message);
+}
+
+// Final log to confirm exposure
+console.log("ui/app.js: attempted to expose core functions to window");
+
+//
+// Ensure core UI functions are available globally and provide safe agent stubs
+// Appending at the end of the file guarantees these assignments run after definitions
+//
+
+// Expose core functions if they exist
+try {
+  if (typeof showPanel === "function") window.showPanel = showPanel;
+  if (typeof initSidebar === "function") window.initSidebar = initSidebar;
+  if (typeof setupPanelInteractivity === "function") window.setupPanelInteractivity = setupPanelInteractivity;
+  if (typeof initShipmentsTable === "function") window.initShipmentsTable = initShipmentsTable;
+} catch (e) {
+  // no-op: defensive guard in case file is parsed in a different module scope
+  console.warn("Global exposure guard:", e && e.message);
+}
+
+// Minimal, non-invasive agent stubs to prevent ReferenceErrors during UI testing
+if (typeof window.startAgentStatusStream !== "function") {
+  function startAgentStatusStream() {
+    const log = document.getElementById("agent-status-log");
+    if (log) log.textContent += "\n[stub] startAgentStatusStream called";
+    console.log("[stub] startAgentStatusStream called");
+  }
+  window.startAgentStatusStream = startAgentStatusStream;
+}
+if (typeof window.stopAgentStatusStream !== "function") {
+  function stopAgentStatusStream() {
+    const log = document.getElementById("agent-status-log");
+    if (log) log.textContent += "\n[stub] stopAgentStatusStream called";
+    console.log("[stub] stopAgentStatusStream called");
+  }
+  window.stopAgentStatusStream = stopAgentStatusStream;
+}
+if (typeof window.clearAgentStatusLog !== "function") {
+  function clearAgentStatusLog() {
+    const log = document.getElementById("agent-status-log");
+    if (log) log.textContent = "";
+    console.log("[stub] clearAgentStatusLog called");
+  }
+  window.clearAgentStatusLog = clearAgentStatusLog;
+}
+
+// Final sanity log
+console.log("ui/app.js: global exposure and agent stubs appended");
+
+// --- Safe agent stubs for UI testing (non-invasive) ---
+if (typeof window.startAgentStatusStream !== "function") {
+  function startAgentStatusStream() {
+    const log = document.getElementById('agent-status-log');
+    if (log) log.textContent += '\n[stub] startAgentStatusStream called';
+    console.log('[stub] startAgentStatusStream called');
+  }
+  window.startAgentStatusStream = startAgentStatusStream;
+}
+if (typeof window.stopAgentStatusStream !== "function") {
+  function stopAgentStatusStream() {
+    const log = document.getElementById('agent-status-log');
+    if (log) log.textContent += '\n[stub] stopAgentStatusStream called';
+    console.log('[stub] stopAgentStatusStream called');
+  }
+  window.stopAgentStatusStream = stopAgentStatusStream;
+}
+if (typeof window.clearAgentStatusLog !== "function") {
+  function clearAgentStatusLog() {
+    const log = document.getElementById('agent-status-log');
+    if (log) log.textContent = '';
+    console.log('[stub] clearAgentStatusLog called');
+  }
+  window.clearAgentStatusLog = clearAgentStatusLog;
+}
+// --- end stubs ---
+

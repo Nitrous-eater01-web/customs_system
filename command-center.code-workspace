@@ -1,0 +1,221 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": true,
+      "source.organizeImports": true
+    },
+    "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.formatting.provider": "black",
+    "eslint.format.enable": true,
+    "eslint.validate": ["javascript", "javascriptreact"],
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "todo-tree.general.tags": ["TODO", "FIXME", "HACK", "NOTE"],
+    "todo-tree.regex.regex": "((//|#|<!--|;|/\\*|^)\\s*(TODO|FIXME|BUG|HACK|XXX)\\s*:?)",
+    "todo-tree.tree.showScanModeButton": false
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "dbaeumer.vscode-eslint",
+      "gruntfuggly.todo-tree",
+      "usernamehw.errorlens",
+      "eamodio.gitlens",
+      "streetsidesoftware.code-spell-checker",
+      "ritwickdey.liveserver"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Run FastAPI Server",
+        "type": "shell",
+        "command": "uvicorn src.server.main:app --reload --port 8001",
+        "problemMatcher": []
+      },
+      {
+        "label": "Run Frontend Live Server",
+        "type": "shell",
+        "command": "live-server --port=5500",
+        "problemMatcher": []
+      },
+      {
+        "label": "Format All Files",
+        "type": "shell",
+        "command": "prettier --write .",
+        "problemMatcher": []
+      },
+      {
+        "label": "Fix All JS (ESLint)",
+        "type": "shell",
+        "command": "npx eslint . --fix",
+        "problemMatcher": []
+      },
+      {
+        "label": "Lint Python (flake8)",
+        "type": "shell",
+        "command": "flake8 ops-service/app",
+        "problemMatcher": []
+      },
+      {
+        "label": "Run Architecture Validation",
+        "type": "shell",
+        "command": "python system_check.py",
+        "problemMatcher": []
+      },
+      {
+        "label": "Full Cleanup + Validation",
+        "dependsOn": [
+          "Format All Files",
+          "Fix All JS (ESLint)",
+          "Lint Python (flake8)",
+          "Run Architecture Validation"
+        ]
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "FastAPI Debug (Uvicorn)",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/venv/Scripts/uvicorn.exe",
+        "args": [
+          "src.server.main:app",
+          "--reload",
+          "--port",
+          "8001"
+        ],
+        "console": "integratedTerminal",
+        "justMyCode": true
+      },
+      {
+        "name": "Frontend Live Reload",
+        "type": "pwa-chrome",
+        "request": "launch",
+        "url": "http://127.0.0.1:5500",
+        "webRoot": "${workspaceFolder}"
+      }
+    ]
+  }
+}
+{
+  "folders": [
+    {
+      "path": ".",
+    },
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": true,
+      "source.organizeImports": true,
+    },
+    "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.formatting.provider": "black",
+    "eslint.format.enable": true,
+    "eslint.validate": ["javascript", "javascriptreact"],
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "todo-tree.general.tags": ["TODO", "FIXME", "HACK", "NOTE"],
+    "todo-tree.regex.regex": "((//|#|<!--|;|/\\*|^)\\s*(TODO|FIXME|BUG|HACK|XXX)\\s*:?)",
+    "todo-tree.tree.showScanModeButton": false,
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "dbaeumer.vscode-eslint",
+      "gruntfuggly.todo-tree",
+      "usernamehw.errorlens",
+      "eamodio.gitlens",
+      "streetsidesoftware.code-spell-checker",
+      "ritwickdey.liveserver",
+    ],
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "FastAPI Debug (Uvicorn)",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/venv/Scripts/uvicorn.exe",
+        "args": ["src.server.main:app", "--reload", "--port", "8001"],
+        "console": "integratedTerminal",
+        "justMyCode": true,
+      },
+      {
+        "name": "Frontend Live Reload",
+        "type": "pwa-chrome",
+        "request": "launch",
+        "url": "http://127.0.0.1:5500",
+        "webRoot": "${workspaceFolder}",
+      },
+    ],
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Run FastAPI Server",
+        "type": "shell",
+        "command": "uvicorn src.server.main:app --reload --port 8001",
+        "problemMatcher": [],
+      },
+      {
+        "label": "Run Frontend Live Server",
+        "type": "shell",
+        "command": "live-server --port=5500",
+        "problemMatcher": [],
+      },
+      {
+        "label": "Format All Files",
+        "type": "shell",
+        "command": "prettier --write .",
+        "problemMatcher": [],
+      },
+      {
+        "label": "Fix All JS (ESLint)",
+        "type": "shell",
+        "command": "npx eslint . --fix",
+        "problemMatcher": [],
+      },
+      {
+        "label": "Lint Python (flake8)",
+        "type": "shell",
+        "command": "flake8 ops-service/app",
+        "problemMatcher": [],
+      },
+      {
+        "label": "Run Architecture Validation",
+        "type": "shell",
+        "command": "python system_check.py",
+        "problemMatcher": [],
+      },
+      {
+        "label": "Full Cleanup + Validation",
+        "dependsOn": [
+          "Format All Files",
+          "Fix All JS (ESLint)",
+          "Lint Python (flake8)",
+          "Run Architecture Validation",
+        ],
+      },
+    ],
+  },
+}

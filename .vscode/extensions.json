@@ -1,0 +1,25 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "ms-python.python",
+    "ms-python.black-formatter",
+    "dbaeumer.vscode-eslint",
+    "gruntfuggly.todo-tree",
+    "usernamehw.errorlens",
+    "eamodio.gitlens",
+    "streetsidesoftware.code-spell-checker"
+    "ritwickdey.liveserver"
+  {
+}
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "dbaeumer.vscode-eslint",
+      "gruntfuggly.todo-tree",
+      "usernamehw.errorlens",
+      "eamodio.gitlens",
+      "streetsidesoftware.code-spell-checker",
+      "ritwickdey.liveserver"
+    ]
+  }

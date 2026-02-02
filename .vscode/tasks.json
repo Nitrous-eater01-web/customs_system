@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run FastAPI Server",
+      "type": "shell",
+      "command": "uvicorn src.server.main:app --reload --port 8001",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Frontend Live Server",
+      "type": "shell",
+      "command": "live-server --port=5500",
+      "problemMatcher": []
+    },
+    {
+      "label": "Format All Files",
+      "type": "shell",
+      "command": "prettier --write .",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fix All JS (ESLint)",
+      "type": "shell",
+      "command": "npx eslint . --fix",
+      "problemMatcher": []
+    },
+    {
+      "label": "Lint Python (flake8)",
+      "type": "shell",
+      "command": "flake8 ops-service/app",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Architecture Validation",
+      "type": "shell",
+      "command": "python system_check.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "Full Cleanup + Validation",
+      "dependsOn": [
+        "Format All Files",
+        "Fix All JS (ESLint)",
+        "Lint Python (flake8)",
+        "Run Architecture Validation"
+      ]
+    },
+      {
+        "label": "Full Cleanup + Validation",
+        "dependsOn": [
+          "Format All Files",
+          "Fix All JS (ESLint)",
+          "Lint Python (flake8)",
+          "Run Architecture Validation"
+        ]
+      }
+    ]
+  }
+  ]
+}

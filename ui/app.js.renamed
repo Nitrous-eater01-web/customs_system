@@ -1,0 +1,81 @@
+//// START FALLBACK app.js ////
+
+// Emergency fallback app.js — minimal runtime shim
+// Purpose: restore panel wiring and prevent ReferenceErrors while real app.js is fixed.
+// This file is intentionally small and safe. Restore original from ui/app.js.bak when ready.
+
+(function () {
+  'use strict';
+
+  // Basic panel show/hide
+  function showPanel(panelId) {
+    console.log('[fallback] showPanel called with', panelId);
+    try {
+      document.querySelectorAll('.cc-panel, .panel').forEach(p => {
+        p.style.display = 'none';
+        p.classList && p.classList.remove && p.classList.remove('cc-panel--visible');
+      });
+      const el = document.getElementById(panelId);
+      if (el) {
+        el.style.display = 'block';
+        el.classList && el.classList.add && el.classList.add('cc-panel--visible');
+        return true;
+      }
+      console.warn('[fallback] panel not found:', panelId);
+      return false;
+    } catch (e) {
+      console.error('[fallback] showPanel error', e);
+      return false;
+    }
+  }
+
+  // Expose to window
+  window.showPanel = showPanel;
+
+  // Wire clickable cards
+  function attachCardWiring() {
+    const cards = document.querySelectorAll('[data-panel]');
+    cards.forEach(el => {
+      // remove duplicate listeners if re-run
+      try { el.removeEventListener('__fallback_click__', el.__fallback_click__); } catch(e){}
+      const handler = function (e) {
+        console.log('[fallback] CARD CLICKED ->', el.dataset.panel, e.target);
+        const id = el.dataset.panel;
+        if (id) window.showPanel(id);
+      };
+      // store ref so we can remove later
+      el.__fallback_click__ = handler;
+      el.addEventListener('click', handler);
+      // ensure pointer cursor
+      try { el.style.cursor = 'pointer'; } catch (e) {}
+    });
+    console.log('[fallback] attached card wiring to', cards.length, 'elements');
+  }
+
+  // Minimal agent stubs
+  if (typeof window.startAgentStatusStream !== 'function') {
+    window.startAgentStatusStream = function () {
+      const appLog = document.getElementById('agent-status-log');
+      if (appLog) appLog.textContent += '\n[fallback] startAgentStatusStream called';
+      console.log('[fallback] startAgentStatusStream called');
+    };
+  }
+  if (typeof window.stopAgentStatusStream !== 'function') {
+    window.stopAgentStatusStream = function () {
+      const appLog = document.getElementById('agent-status-log');
+      if (appLog) appLog.textContent += '\n[fallback] stopAgentStatusStream called';
+      console.log('[fallback] stopAgentStatusStream called');
+    };
+  }
+  if (typeof window.clearAgentStatusLog !== 'function') {
+    window.clearAgentStatusLog = function () {
+      const appLog = document.getElementById('agent-status-log');
+      if (appLog) appLog.textContent = '';
+      console.log('[fallback] clearAgentStatusLog called');
+    };
+  }
+
+  // Attach card wiring on DOMContentLoaded
+  document.addEventListener('DOMContentLoaded', attachCardWiring);
+
+})();

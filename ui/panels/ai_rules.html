@@ -1,0 +1,133 @@
+<div class="panel">
+  <h2>AI Rules & Brand Voice</h2>
+
+  <div class="grid">
+    <!-- Rule List -->
+    <div class="panel">
+      <h3>AI Rules</h3>
+      <div id="rules-list">
+        <p>Loading rules...</p>
+      </div>
+      <button onclick="showRuleEditor()">Add New Rule</button>
+    </div>
+
+    <!-- Rule Editor -->
+    <div class="panel">
+      <h3 id="rule-editor-title">Rule Editor</h3>
+      <form id="rule-form" style="display: none">
+        <input type="hidden" id="rule-id" />
+
+        <label>Name:</label>
+        <input type="text" id="rule-name" required />
+
+        <label>Category:</label>
+        <select id="rule-category" required>
+          <option value="tone">Tone</option>
+          <option value="vocabulary">Vocabulary</option>
+          <option value="reasoning">Reasoning</option>
+          <option value="formatting">Formatting</option>
+          <option value="safety">Safety</option>
+          <option value="escalation">Escalation</option>
+        </select>
+
+        <label>Condition (JSON):</label>
+        <textarea
+          id="rule-condition"
+          rows="3"
+          placeholder='{"field": "value"}'
+        ></textarea>
+
+        <label>Action (JSON):</label>
+        <textarea
+          id="rule-action"
+          rows="3"
+          required
+          placeholder='{"type": "transform", "value": "..."}'
+        ></textarea>
+
+        <label>
+          <input type="checkbox" id="rule-enabled" checked /> Enabled
+        </label>
+
+        <button type="submit">Save Rule</button>
+        <button type="button" onclick="hideRuleEditor()">Cancel</button>
+      </form>
+    </div>
+
+    <!-- Brand Voice Editor -->
+    <div class="panel">
+      <h3>Brand Voice</h3>
+      <form id="brand-voice-form">
+        <input type="hidden" id="brand-voice-id" />
+
+        <label>Tone:</label>
+        <input
+          type="text"
+          id="brand-voice-tone"
+          placeholder="e.g., professional, friendly"
+        />
+
+        <label>Vocabulary (JSON):</label>
+        <textarea
+          id="brand-voice-vocabulary"
+          rows="4"
+          placeholder='{"old_word": "new_word", ...}'
+        ></textarea>
+
+        <label>Style (JSON):</label>
+        <textarea
+          id="brand-voice-style"
+          rows="4"
+          placeholder='{"formatting": "sentence-case", ...}'
+        ></textarea>
+
+        <label>Persona (JSON):</label>
+        <textarea
+          id="brand-voice-persona"
+          rows="4"
+          placeholder='{"traits": ["helpful", "expert"], ...}'
+        ></textarea>
+
+        <label>
+          <input type="checkbox" id="brand-voice-enabled" checked /> Enabled
+        </label>
+
+        <button type="submit">Save Brand Voice</button>
+      </form>
+    </div>
+
+    <!-- Live Preview -->
+    <div class="panel">
+      <h3>Live Preview</h3>
+      <label>Input Text:</label>
+      <textarea
+        id="preview-input"
+        rows="4"
+        placeholder="Enter text to preview AI processing..."
+      ></textarea>
+
+      <button onclick="previewOutput()">Preview Output</button>
+
+      <label>Processed Output:</label>
+      <div
+        id="preview-output"
+        style="
+          background: #333;
+          padding: 10px;
+          border-radius: 4px;
+          min-height: 100px;
+          white-space: pre-wrap;
+        "
+      >
+        Output will appear here...
+      </div>
+
+      <div
+        id="preview-stats"
+        style="margin-top: 10px; color: #ccc; font-size: 0.9em"
+      >
+        <!-- Stats will appear here -->
+      </div>
+    </div>
+  </div>
+</div>

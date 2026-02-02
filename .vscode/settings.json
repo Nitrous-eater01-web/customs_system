@@ -1,0 +1,45 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": true,
+    "source.organizeImports": true
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.formatting.provider": "black",
+  "eslint.format.enable": true,
+  "eslint.validate": ["javascript", "javascriptreact"],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "todo-tree.general.tags": ["TODO", "FIXME", "HACK", "NOTE"],
+  "todo-tree.regex.regex": "((//|#|<!--|;|/\\*|^)\\s*(TODO|FIXME|BUG|HACK|XXX)\\s*:?)",
+  "todo-tree.tree.showScanModeButton": false
+}
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  "python.formatting.provider": "black",
+  "eslint.format.enable": true,
+  "eslint.validate": ["javascript", "javascriptreact"],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": true,
+    "source.organizeImports": true
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.formatting.provider": "black",
+  "eslint.format.enable": true,
+  "eslint.validate": ["javascript", "javascriptreact"],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "todo-tree.general.tags": ["TODO", "FIXME", "HACK", "NOTE"],
+  "todo-tree.regex.regex": "((//|#|<!--|;|/\\*|^)\\s*(TODO|FIXME|BUG|HACK|XXX)\\s*:?)",
+  "todo-tree.tree.showScanModeButton": false
+}

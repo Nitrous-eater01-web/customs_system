@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Command Center</title>
+
+    <!-- Core layout styles -->
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Leaflet (map) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Interact.js for draggable/resizable panels -->
+    <script src="/ui/vendor/interact.min.js"></script>
+  </head>
+
+  <body>
+    <div class="cc-layout">
+      <!-- SIDEBAR -->
+      <aside class="cc-sidebar">
+        <div class="cc-logo">Command Center</div>
+
+        <nav class="cc-nav">
+                    <details class="cc-nav-dropdown">
+                      <summary class="cc-nav-group-label">Core Apps</summary>
+                      <button class="cc-nav-item" data-target="sales-panel" data-pin-id="sales-panel">💼 Sales <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                      <button class="cc-nav-item" data-target="sops-panel" data-pin-id="sops-panel">📘 SOPs <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                      <button class="cc-nav-item" data-target="kpis-panel" data-pin-id="kpis-panel">📊 KPIs <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                      <button class="cc-nav-item" data-target="doc-intel-panel" data-pin-id="doc-intel-panel">📄 Document Intelligence <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                    </details>
+          <!-- TOP-LEVEL DROPDOWNS -->
+
+          <details class="cc-nav-dropdown">
+            <summary class="cc-nav-group-label">Quick Access</summary>
+            <div id="quick-access-list"></div>
+          </details>
+
+          <!-- MOVEMENT -->
+
+          <details class="cc-nav-dropdown">
+            <summary class="cc-nav-group-label">Movement</summary>
+            <button
+              class="cc-nav-item"
+              data-target="movement-schedules"
+              data-pin-id="movement-schedules"
+            >
+              🗓️ Schedules
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <details class="cc-nav-dropdown">
+              <summary class="cc-nav-item" data-pin-id="movement-forwarding">
+                🚚 Forwarding
+                <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                  >📌</span
+                >
+              </summary>
+              <div class="cc-nav-group">
+                <div class="cc-nav-group-label">Forwarding</div>
+
+                <!-- CFS/CTO -->
+                <details class="cc-nav-dropdown">
+                  <summary class="cc-nav-item">🏗️ CFS / CTO</summary>
+                    Gate Pass
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-loadlists"
+                  >
+                    Load Lists
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-reports"
+                  >
+                    Reports
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-shipments"
+                  >
+                    Shipments
+                  </button>
+                  <button class="cc-nav-subitem" data-target="forwarding-tally">
+                    Tally
+                  </button>
+                </details>
+
+                <!-- FORWARDING CORE -->
+                <details class="cc-nav-dropdown">
+                  <summary class="cc-nav-item">🚚 Forwarding Core</summary>
+                    Consolidation Planning Board
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-consolidations"
+                  >
+                    Consolidations
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-containers"
+                  >
+                    Containers
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-hvlv-booking"
+                  >
+                    HVLV Booking Headers
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-hvlv-consignments"
+                  >
+                    HVLV Consignments
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-reports-core"
+                  >
+                    Reports
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-shipments-core"
+                  >
+                    Shipments
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="forwarding-transport"
+                  >
+                    Transport Booking
+                  </button>
+                </details>
+
+                <!-- ORDER MANAGER -->
+                <details class="cc-nav-dropdown">
+                  <summary class="cc-nav-item">📦 Order Manager</summary>
+                  <button class="cc-nav-subitem" data-target="order-lines">
+                    Order Lines
+                  </button>
+                  <button class="cc-nav-subitem" data-target="orders">
+                    Orders
+                  </button>
+                  <button class="cc-nav-subitem" data-target="order-reports">
+                    Reports
+                  </button>
+                  <button
+                    class="cc-nav-subitem"
+                    data-target="shipment-pre-advice"
+                  >
+                    Shipment Pre Advice
+                  </button>
+                </details>
+              </div>
+            </details>
+            <button
+              class="cc-nav-item"
+              data-target="movement-customs"
+              data-pin-id="movement-customs"
+            >
+              🛃 Customs
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="movement-transport"
+              data-pin-id="movement-transport"
+            >
+              🚛 Transport
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="movement-warehouse"
+              data-pin-id="movement-warehouse"
+            >
+              🏭 Warehouse
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="movement-liner"
+              data-pin-id="movement-liner"
+            >
+              ⚓ Liner & Agency
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="movement-tools"
+              data-pin-id="movement-tools"
+            >
+              🧰 Productivity Tools
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+          </details>
+
+          <!-- OPTIMIZATION -->
+
+          <details class="cc-nav-dropdown">
+            <summary class="cc-nav-group-label">Optimization</summary>
+            <button
+              class="cc-nav-item"
+              data-target="opt-sales"
+              data-pin-id="opt-sales"
+            >
+              💼 Sales & Marketing
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-tariffs"
+              data-pin-id="opt-tariffs"
+            >
+              💲 Tariffs & Rates
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-bi"
+              data-pin-id="opt-bi"
+            >
+              📈 Business Intelligence & Analytics
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-workflow"
+              data-pin-id="opt-workflow"
+            >
+              🔄 Workflow & Process
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-docmanager"
+              data-pin-id="opt-docmanager"
+            >
+              📁 DocManager
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-receivables"
+              data-pin-id="opt-receivables"
+            >
+              💵 Receivables
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-payables"
+              data-pin-id="opt-payables"
+            >
+              💳 Payables
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-cashbook"
+              data-pin-id="opt-cashbook"
+            >
+              💰 Cash Book
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-jobcosting"
+              data-pin-id="opt-jobcosting"
+            >
+              📦 Job Costing
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-ledger"
+              data-pin-id="opt-ledger"
+            >
+              📘 General Ledger
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+            <button
+              class="cc-nav-item"
+              data-target="opt-budgets"
+              data-pin-id="opt-budgets"
+            >
+              📊 Budgets
+              <span class="cc-pin" title="Pin to Quick Access" data-pin-btn
+                >📌</span
+              >
+            </button>
+          </details>
+
+          <!-- ADMINISTRATIVE -->
+
+          <details class="cc-nav-dropdown">
+            <summary class="cc-nav-group-label">Administrative</summary>
+                        <button class="cc-nav-item" data-target="admin-sales" data-pin-id="admin-sales">💼 Sales & Marketing <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                        <button class="cc-nav-item" data-target="admin-tariffs" data-pin-id="admin-tariffs">💲 Tariffs & Rates <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                        <button class="cc-nav-item" data-target="admin-locations" data-pin-id="admin-locations">📍 Locations <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                        <button class="cc-nav-item" data-target="admin-account" data-pin-id="admin-account">🧾 Account <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                        <button class="cc-nav-item" data-target="admin-customs" data-pin-id="admin-customs">🛃 Customs <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                        <button class="cc-nav-item" data-target="admin-warehouse" data-pin-id="admin-warehouse">🏭 Warehouse <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                        <button class="cc-nav-item" data-target="admin-hr" data-pin-id="admin-hr">👥 Human Resources <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                        <button class="cc-nav-item" data-target="admin-edi" data-pin-id="admin-edi">🔌 EDI Messaging <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                        <button class="cc-nav-item" data-target="admin-archive" data-pin-id="admin-archive">🗄️ Archive Manager <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+                        <button class="cc-nav-item" data-target="admin-useradmin" data-pin-id="admin-useradmin">👤 User Admin <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></button>
+            <!-- SYSTEM GROUP (with subgroups) -->
+            <details class="cc-nav-dropdown">
+              <summary class="cc-nav-item" data-pin-id="system-group">⚙️ System <span class="cc-pin" title="Pin to Quick Access" data-pin-btn>📌</span></summary>
+              <!-- Email Subgroup -->
+              <details class="cc-nav-dropdown">
+                <summary class="cc-nav-item">Email</summary>
+                <button class="cc-nav-subitem">Email Templates</button>
+                <button class="cc-nav-subitem">Emails</button>
+              </details>
+              <!-- Printing Subgroup -->
+              <details class="cc-nav-dropdown">
+                <summary class="cc-nav-item">Printing</summary>
+                <button class="cc-nav-subitem">Print Jobs</button>
+                <button class="cc-nav-subitem">Print Queues</button>
+              </details>
+              <!-- Reports Subgroup -->
+              <details class="cc-nav-dropdown">
+                <summary class="cc-nav-item">Reports</summary>
+                <button class="cc-nav-subitem">Report Management</button>
+                <button class="cc-nav-subitem">Report Statistics</button>
+                <button class="cc-nav-subitem">Reports</button>
+                <button class="cc-nav-subitem">Scheduled Reports</button>
+              </details>
+              <button class="cc-nav-subitem">Customer Service (Legacy)</button>
+              <button class="cc-nav-subitem">License Usage</button>
+              <button class="cc-nav-subitem">Local Languages</button>
+              <button class="cc-nav-subitem">Process Controllers</button>
+              <button class="cc-nav-subitem">Registry</button>
+            </details>
+          </details>
+
+          </details>
+        </nav>
+      </aside>
+
+      <!-- MAIN DASHBOARD -->
+      <main class="cc-dashboard">
+        <!-- COLUMN CHOOSER MODAL -->
+        <div id="column-chooser-modal" class="cc-modal hidden">
+          <div class="cc-modal-content" style="width: 320px;">
+            <h3>Column Chooser</h3>
+            <div id="column-chooser-list" class="column-chooser-list"></div>
+            <div style="display:flex; justify-content:space-between; margin-top:14px;">
+              <button id="column-chooser-reset" class="cc-btn-secondary">Reset</button>
+              <button id="column-chooser-close" class="cc-btn-secondary">Close</button>
+            </div>
+          </div>
+        </div>
+        <!-- INLINE EDIT OVERLAY -->
+        <input id="grid-edit-overlay" class="grid-edit-overlay hidden" />
+        <!-- FILTERS + KPI STRIP -->
+        <section class="cc-top-strip">
+          <div class="cc-filters">
+            <button class="cc-filter-pill active" data-filter="departing">
+              Departing This Week
+            </button>
+            <button class="cc-filter-pill" data-filter="arriving">
+              Arriving This Week
+            </button>
+            <button class="cc-filter-pill" data-filter="in-transit">
+              In Transit
+            </button>
+          </div>
+
+          <div class="cc-kpi-strip">
+            <div class="cc-kpi-card" data-kpi="airfreight">
+              <div class="cc-kpi-label">Airfreight Weight</div>
+              <div class="cc-kpi-value" id="kpi-airfreight">–</div>
+              <div class="cc-kpi-delta" id="kpi-airfreight-delta">–</div>
+            </div>
+            <div class="cc-kpi-card" data-kpi="fcl">
+              <div class="cc-kpi-label">FCL TEU</div>
+              <div class="cc-kpi-value" id="kpi-fcl">–</div>
+              <div class="cc-kpi-delta" id="kpi-fcl-delta">–</div>
+            </div>
+            <div class="cc-kpi-card" data-kpi="lcl">
+              <div class="cc-kpi-label">LCL Volumes</div>
+              <div class="cc-kpi-value" id="kpi-lcl">–</div>
+              <div class="cc-kpi-delta" id="kpi-lcl-delta">–</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD PANEL (MAP + CHARTS) -->
+        <section id="dashboard-panel" class="cc-panel active">
+          <div class="cc-panel-grid">
+            <div class="cc-panel-card cc-map-card">
+              <div class="cc-panel-header">
+                <h2>Global Shipments Map</h2>
+              </div>
+              <div id="shipment-map" class="cc-map"></div>
+            </div>
+
+            <div class="cc-panel-card cc-charts-card">
+              <div class="cc-panel-header">
+                <h2>Volume & Mix</h2>
+              </div>
+              <div class="cc-charts-grid">
+                <canvas id="airfreight-bar-chart"></canvas>
+                <canvas id="fcl-line-chart"></canvas>
+                <canvas id="lcl-pie-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SHIPMENTS PANEL (TABLE + DETAIL) -->
+        <section id="shipments-panel" class="cc-panel">
+          <div class="cc-panel-grid cc-panel-grid--two">
+            <div class="cc-panel-card">
+              <div class="cc-panel-header">
+                <h2>Shipment Tracker</h2>
+              </div>
+              <div class="cc-table-wrapper">
+                <table class="cc-table" id="shipment-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Status</th>
+                      <th>Origin</th>
+                      <th>Destination</th>
+                      <th>ETD</th>
+                      <th>ETA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Rows injected by app.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="cc-panel-card cc-detail-card">
+              <div class="cc-panel-header">
+                <h2>Shipment Detail</h2>
+              </div>
+              <div id="shipment-detail" class="cc-detail-body">
+                Select a shipment row to view details.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXECUTIVE BRIEFING PANEL -->
+        <section id="briefing-panel" class="cc-panel">
+          <div class="cc-panel-card">
+            <div class="cc-panel-header">
+              <h2>Executive Briefing</h2>
+            </div>
+            <div id="executive-briefing-content" class="cc-briefing-body">
+              Briefing content will appear here based on current filters and
+              selections.
+            </div>
+          </div>
+        </section>
+
+        <!-- AUTOMATION PANEL -->
+        <section id="automation-panel" class="cc-panel">
+          <div class="cc-panel-card">
+            <div class="cc-panel-header">
+              <h2>Automation Rules</h2>
+            </div>
+            <div class="cc-briefing-body">
+              Future: event-driven automations, exception handling, and workflow
+              triggers.
+            </div>
+          </div>
+        </section>
+
+        <!-- AI RULES PANEL -->
+        <section id="ai-rules-panel" class="cc-panel">
+          <div class="cc-panel-card">
+            <div class="cc-panel-header">
+              <h2>AI Rules & Guardrails</h2>
+            </div>
+            <div id="ai-rules-content" class="cc-briefing-body">
+              Future: AI decision rules, risk thresholds, and override logic.
+            </div>
+          </div>
+        </section>
+
+        <section id="forwarding-shipments-core" class="cc-panel">
+          <div class="cc-panel-card">
+            <div class="cc-panel-header">
+              <h2>Shipment Search</h2>
+            </div>
+
+            <div class="cc-briefing-body">
+              <!-- FILTERS -->
+              <div class="cc-shipment-filters">
+                <select id="filter-branch">
+                  <option value="">Job Branch</option>
+                  <option value="Chicago">Chicago</option>
+                  <option value="LA">Los Angeles</option>
+                  <option value="NY">New York</option>
+                </select>
+
+                <select id="filter-department">
+                  <option value="">Job Department</option>
+                  <option value="Air">Air</option>
+                  <option value="Ocean">Ocean</option>
+                  <option value="Customs">Customs</option>
+                </select>
+
+                <select id="filter-invoice">
+                  <option value="">Invoice Status</option>
+                  <option value="not-invoiced">Not Invoiced</option>
+                  <option value="immediate">Not Invoiced Immediate</option>
+                  <option value="deferred">Not Invoiced Deferred</option>
+                  <option value="no-costs">No Costs Only</option>
+                  <option value="no-charges">No Charges Only</option>
+                </select>
+
+                <input
+                  type="text"
+                  id="shipment-search-input"
+                  placeholder="Find (BranchManagement_Class)"
+                />
+                <button id="shipment-search-clear">Clear</button>
+              </div>
+
+              <!-- ADVANCED FILTERS -->
+              <div id="advanced-filters" class="advanced-filters">
+                <!-- MULTI-SELECT FILTERS -->
+                <div class="filter-block">
+                  <label>Origin</label>
+                  <select id="filter-origin" multiple class="multi-select"></select>
+                </div>
+                <div class="filter-block">
+                  <label>Destination</label>
+                  <select id="filter-destination" multiple class="multi-select"></select>
+                </div>
+                <div class="filter-block">
+                  <label>Mode</label>
+                  <select id="filter-mode" multiple class="multi-select">
+                    <option value="Air">Air</option>
+                    <option value="Ocean">Ocean</option>
+                    <option value="Truck">Truck</option>
+                    <option value="Rail">Rail</option>
+                  </select>
+                </div>
+                <!-- DATE RANGE FILTERS -->
+                <div class="filter-block">
+                  <label>ETD Range</label>
+                  <input type="date" id="filter-etd-start">
+                  <input type="date" id="filter-etd-end">
+                </div>
+                <div class="filter-block">
+                  <label>ETA Range</label>
+                  <input type="date" id="filter-eta-start">
+                  <input type="date" id="filter-eta-end">
+                </div>
+                <!-- STATUS CHIPS -->
+                <div class="filter-block">
+                  <label>Status</label>
+                  <div id="filter-status-chips" class="status-chip-container">
+                </div>
+              </div>
+
+              <!-- ACTIONS -->
+              <div class="cc-shipment-actions">
+                <button class="cc-btn-secondary">View</button>
+                <button class="cc-btn-secondary">Edit</button>
+                <button class="cc-btn-secondary">Create</button>
+                <button class="cc-btn-secondary">Deactivate</button>
+              </div>
+
+              <!-- BULK ACTION TOOLBAR -->
+              <div id="bulk-action-toolbar" class="bulk-toolbar hidden">
+                <span id="bulk-count">0 selected</span>
+                <button class="cc-btn-secondary" id="bulk-deactivate">Deactivate</button>
+                <button class="cc-btn-secondary" id="bulk-assign-shipper">Assign Shipper</button>
+                <button class="cc-btn-secondary" id="bulk-change-status">Change Status</button>
+                <button class="cc-btn-secondary" id="bulk-export">Export CSV</button>
+              </div>
+
+              <!-- COLUMN CHOOSER -->
+              <button id="column-chooser-btn" class="cc-btn-secondary">Columns</button>
+
+              <!-- GROUPING + SAVED VIEWS -->
+              <div class="cc-shipment-toolbar">
+                <select id="shipment-groupby">
+                  <option value="">Group By</option>
+                  <option value="origin">Origin</option>
+                  <option value="dest">Destination</option>
+                  <option value="trans">Transport Mode</option>
+                  <option value="status">Status</option>
+                  <option value="shipper">Shipper</option>
+                </select>
+
+                <select id="shipment-saved-views">
+                  <option value="">Saved Views</option>
+                  <option value="high-risk">High Risk</option>
+                  <option value="deferred">Deferred Invoices</option>
+                  <option value="ocean-only">Ocean Only</option>
+                  <option value="air-only">Air Only</option>
+                </select>
+
+                <button id="shipment-save-view" class="cc-btn-secondary">Save Current View</button>
+              </div>
+
+              <!-- TABLE -->
+              <div id="grid-container" class="grid-container">
+                <canvas id="grid-left" class="grid-layer pinned-left"></canvas>
+                <canvas id="grid-main" class="grid-layer main"></canvas>
+                <canvas id="grid-right" class="grid-layer pinned-right"></canvas>
+              </div>
+
+              <!-- CREATE SHIPMENT MODAL -->
+              <div id="create-shipment-modal" class="cc-modal hidden">
+                <div class="cc-modal-content">
+                  <h3>Create Shipment</h3>
+                  <input type="text" id="new-shipment-id" placeholder="Shipment ID" />
+                  <input type="text" id="new-origin" placeholder="Origin" />
+                  <input type="text" id="new-destination" placeholder="Destination" />
+                  <input type="text" id="new-shipper" placeholder="Shipper" />
+                  <input type="text" id="new-consignee" placeholder="Consignee" />
+                  <button id="create-shipment-submit">Create</button>
+                  <button id="create-shipment-cancel">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- SHIPMENT DETAIL DRAWER 2.0 -->
+      <div id="shipment-detail-drawer" class="cc-drawer hidden">
+        <div class="cc-drawer-header">
+          <h3 id="drawer-title">Shipment Detail</h3>
+          <button id="drawer-close">✖</button>
+        </div>
+        <button id="open-timeline-btn" class="cc-btn-secondary">View Timeline</button>
+        <div id="drawer-content"></div>
+      </div>
+      <!-- SHIPMENT TIMELINE DRAWER -->
+      <div id="timeline-drawer" class="cc-drawer hidden">
+        <div class="cc-drawer-header">
+          <h3 id="timeline-title">Shipment Timeline</h3>
+          <button id="timeline-close">✖</button>
+        </div>
+        <div id="timeline-content" class="timeline-content"></div>
+      </div>
+      <!-- RECENT ITEMS PANEL -->
+      <aside id="recent-items-panel" class="cc-recent-items">
+        <h3>Recent Items</h3>
+        <ul id="recent-items-list"></ul>
+      </aside>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

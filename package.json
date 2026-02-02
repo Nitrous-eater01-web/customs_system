@@ -1,0 +1,47 @@
+{
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.58.1",
+    "@vitejs/plugin-legacy": "^7.2.1",
+    "eslint": "^9.39.2",
+    "eslint-formatter-compact": "^9.0.1"
+  },
+  "scripts": {
+    "dev": "cd ui && npm run dev",
+    "build": "cd ui && npm run build",
+    "preview": "cd ui && npm run preview",
+    "build:cov": "npx nyc npm run build",
+    "test:ui": "npx playwright test --headed",
+    "test:ui:cov": "npm run build:cov && npx playwright test && npx nyc report"
+  },
+  "nyc": {
+    "extension": [
+      ".js"
+    ],
+    "include": [
+      "dist/assets/**/*.js"
+    ],
+    "exclude": [
+      "tests/**",
+      "playwright-report/**",
+      "coverage/**"
+    ],
+    "reporter": [
+      "html",
+      "lcov",
+      "text-summary"
+    ],
+    "all": false,
+    "sourceMap": true,
+    "instrument": true,
+    "check-coverage": true,
+    "lines": 70,
+    "statements": 70,
+    "functions": 70,
+    "branches": 50
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "leaflet": "^1.9.4"
+  }
+}

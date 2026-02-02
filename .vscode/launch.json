@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI Debug (Uvicorn)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/venv/Scripts/uvicorn.exe",
+      "args": ["src.server.main:app", "--reload", "--port", "8001"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Frontend Live Reload",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5500",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}
